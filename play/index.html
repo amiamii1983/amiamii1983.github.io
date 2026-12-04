@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>文之物语 · 复古掌机在线玩</title>
+  <style>
+    :root {
+      --accent: #ff5722;
+      --accent-glow: rgba(255, 87, 34, 0.45);
+      --bg-top: #181c24;
+      --bg-bottom: #0c0e13;
+      --btn-surface: #2b3140;
+      --btn-border: #40495e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    /* 彻底隐藏 EmulatorJS 自带悬浮触控层，统一由本页掌机手柄驱动 */
+    .ejs_virtualGamepad_parent,
+    .ejs_virtualGamepad_open {
+      display: none !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+
+    body.handheld-mode .ejs_menu_bar {
+      display: none !important;
+    }
+
+    /* 强制 EmulatorJS 内部画布在任意横竖屏容器下完整等比显示（绝不裁剪） */
+    #game,
+    #game > div,
+    .ejs_parent,
+    .ejs_game {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      overflow: hidden !important;
+      background: #000 !important;
+    }
+
+    #game canvas {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      display: block !important;
+    }
+
+    /* ============ 电脑端默认布局 ============ */
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #screen-stage {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    #screen-box {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      height: 100%;
+      max-height: 100%;
+      aspect-ratio: 4 / 3;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #2d3340;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    #mid-bar,
+    #btn-l-wrap,
+    #btn-r-wrap,
+    #left-pad-wrap,
+    #right-pad-wrap {
+      display: none;
+    }
+
+    /* 电脑端右上角虚拟手柄开关 */
+    #mode-toggle {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 60;
+      background: rgba(35, 40, 51, 0.88);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    body.handheld-mode #mode-toggle {
+      display: none;
+    }
+
+    /* 启动遮罩层 */
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(36, 22, 16, 0.93) 0%, rgba(10, 11, 15, 0.97) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 40;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .game-badge {
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
+      color: #ffab91;
+      background: rgba(255, 87, 34, 0.16);
+      border: 1px solid rgba(255, 87, 34, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .game-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .game-tip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+
+    #start-btn {
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #fff;
+      border: none;
+      padding: 11px 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      transition: transform 0.14s ease;
+    }
+
+    #start-btn:active {
+      transform: scale(0.95);
+    }
+
+    #loading-status {
+      display: none;
+      font-size: 0.82rem;
+      color: #ffccbc;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+
+    /* ============ 手机掌机竖屏布局（GameBoy 上下分离式） ============ */
+    body.handheld-mode #app {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto minmax(145px, 1fr);
+      grid-template-areas:
+        "screen       screen"
+        "midbar       midbar"
+        "leftshoulder rightshoulder"
+        "leftpad      rightpad";
+      width: 100%;
+      height: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.handheld-mode #screen-stage {
+      grid-area: screen;
+      padding: 6px 8px 4px;
+      height: auto;
+    }
+
+    body.handheld-mode #screen-box {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      max-height: 45dvh;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+    }
+
+    body.handheld-mode #mid-bar {
+      grid-area: midbar;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 8px;
+      z-index: 30;
+    }
+
+    body.handheld-mode.has-shoulders #btn-l-wrap {
+      grid-area: leftshoulder;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2px 14px 0;
+    }
+
+    body.handheld-mode.has-shoulders #btn-r-wrap {
+      grid-area: rightshoulder;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 2px 14px 0;
+    }
+
+    body.handheld-mode #left-pad-wrap {
+      grid-area: leftpad;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 4px 8px 10px;
+    }
+
+    body.handheld-mode #right-pad-wrap {
+      grid-area: rightpad;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px 8px 4px;
+    }
+
+    /* 功能按钮 */
+    .fn-btn {
+      flex: 1 1 auto;
+      max-width: 78px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-surface);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 7px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      touch-action: none;
+    }
+
+    .fn-btn.primary {
+      background: linear-gradient(180deg, #3c465c 0%, #2a3142 100%);
+      border-color: #5c6884;
+      color: #fff;
+    }
+
+    .fn-btn.active {
+      background: var(--accent);
+      border-color: #ff8a65;
+      color: #fff;
+      transform: scale(0.95);
+    }
+
+    /* L / R 肩键 */
+    .shoulder-btn {
+      min-width: 82px;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 10px 10px 4px 4px;
+      border: 1px solid #596580;
+      background: linear-gradient(180deg, #3a4358 0%, #272e3d 100%);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      touch-action: none;
+    }
+
+    .shoulder-btn.active {
+      background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
+      border-color: #ffab91;
+      transform: scale(0.95);
+    }
+
+    /* 左侧十字方向键 */
+    #dpad-zone {
+      position: relative;
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 70%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .dpad-cross {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      pointer-events: none;
+    }
+
+    .dpad-arm {
+      position: absolute;
+      background: linear-gradient(180deg, #3a4152 0%, #252a36 100%);
+      border: 1px solid #4d566b;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9aa4b2;
+      font-size: 0.7rem;
+      transition: background 0.05s ease, color 0.05s ease;
+    }
+
+    .dpad-up { top: 0; left: 39px; width: 40px; height: 42px; border-radius: 8px 8px 0 0; border-bottom: none; }
+    .dpad-down { bottom: 0; left: 39px; width: 40px; height: 42px; border-radius: 0 0 8px 8px; border-top: none; }
+    .dpad-left { left: 0; top: 39px; width: 42px; height: 40px; border-radius: 8px 0 0 8px; border-right: none; }
+    .dpad-right { right: 0; top: 39px; width: 42px; height: 40px; border-radius: 0 8px 8px 0; border-left: none; }
+
+    .dpad-center {
+      position: absolute;
+      left: 39px;
+      top: 39px;
+      width: 40px;
+      height: 40px;
+      background: #2b303d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dpad-center::after {
+      content: "";
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e222b 0%, #313847 100%);
+    }
+
+    .dpad-arm.active {
+      background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
+      border-color: #ffab91;
+      color: #fff;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    /* 右侧动作键区（自动适配 2键斜排 / 4键菱形） */
+    #ab-zone {
+      position: relative;
+      width: 146px;
+      height: 124px;
+      touch-action: none;
+    }
+
+    .action-btn {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.24);
+      pointer-events: none;
+      transition: transform 0.05s ease, filter 0.05s ease, box-shadow 0.05s ease;
+    }
+
+    .action-btn .key-letter {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .action-btn .key-sub {
+      font-size: 0.58rem;
+      opacity: 0.92;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .action-btn.active {
+      transform: scale(0.9);
+      filter: brightness(1.2);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* 2 键模式（FC / GB / GBC / PCE / GBA / 泡泡龙 / 街霸方块） */
+    #ab-zone.mode-2btn #btn-y,
+    #ab-zone.mode-2btn #btn-x {
+      display: none;
+    }
+
+    #ab-zone.mode-2btn #btn-b {
+      left: 4px;
+      bottom: 8px;
+      background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    #ab-zone.mode-2btn #btn-a {
+      right: 4px;
+      top: 8px;
+      background: linear-gradient(145deg, #ef4444 0%, #dc2626 100%);
+    }
+
+    /* 4 键菱形模式（SFC 超任 / 街机 4 键） */
+    #ab-zone.mode-4btn {
+      width: 150px;
+      height: 146px;
+    }
+
+    #ab-zone.mode-4btn .action-btn {
+      width: 52px;
+      height: 52px;
+    }
+
+    #ab-zone.mode-4btn .action-btn .key-letter {
+      font-size: 0.96rem;
+    }
+
+    #ab-zone.mode-4btn #btn-x {
+      top: 2px;
+      left: 49px;
+      background: linear-gradient(145deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    #ab-zone.mode-4btn #btn-y {
+      top: 47px;
+      left: 2px;
+      background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+    }
+
+    #ab-zone.mode-4btn #btn-a {
+      top: 47px;
+      right: 2px;
+      background: linear-gradient(145deg, #ef4444 0%, #dc2626 100%);
+    }
+
+    #ab-zone.mode-4btn #btn-b {
+      bottom: 2px;
+      left: 49px;
+      background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    /* ============ 手机横屏布局（Switch 三栏独立式：画面 100% 完整零遮挡！） ============ */
+    @media screen and (orientation: landscape) and (max-height: 600px) {
+      body.handheld-mode #app {
+        max-width: none;
+        width: 100vw;
+        height: 100dvh;
+        grid-template-columns: clamp(132px, 21vw, 174px) minmax(0, 1fr) clamp(132px, 21vw, 174px);
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas:
+          "leftshoulder midbar rightshoulder"
+          "leftpad      screen rightpad";
+        padding:
+          max(4px, env(safe-area-inset-top))
+          max(6px, env(safe-area-inset-right))
+          max(4px, env(safe-area-inset-bottom))
+          max(6px, env(safe-area-inset-left));
+        background: #0d1016;
+      }
+
+      /* 无肩键机种时，左右手柄列纵向居中占满全高 */
+      body.handheld-mode:not(.has-shoulders) #left-pad-wrap {
+        grid-column: 1;
+        grid-row: 1 / -1;
+      }
+
+      body.handheld-mode:not(.has-shoulders) #right-pad-wrap {
+        grid-column: 3;
+        grid-row: 1 / -1;
+      }
+
+      body.handheld-mode #mid-bar {
+        padding: 2px 4px 4px;
+        gap: 5px;
+      }
+
+      body.handheld-mode .fn-btn {
+        height: 26px;
+        font-size: 0.68rem;
+        padding: 0 7px;
+        max-width: 68px;
+      }
+
+      body.handheld-mode.has-shoulders #btn-l-wrap,
+      body.handheld-mode.has-shoulders #btn-r-wrap {
+        justify-content: center;
+        padding: 2px 6px;
+      }
+
+      body.handheld-mode #screen-stage {
+        grid-area: screen;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 0 4px 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      body.handheld-mode #screen-box {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        aspect-ratio: auto;
+        border-radius: 6px;
+        border: 1px solid #2a303d;
+        box-shadow: none;
+      }
+
+      body.handheld-mode #left-pad-wrap,
+      body.handheld-mode #right-pad-wrap {
+        padding: 4px;
+      }
+
+      body.handheld-mode #dpad-zone {
+        width: 126px;
+        height: 126px;
+      }
+
+      body.handheld-mode .dpad-cross {
+        transform: scale(0.88);
+      }
+
+      body.handheld-mode #ab-zone.mode-2btn {
+        width: 126px;
+        height: 112px;
+      }
+
+      body.handheld-mode #ab-zone.mode-2btn .action-btn {
+        width: 54px;
+        height: 54px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn {
+        width: 128px;
+        height: 126px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn .action-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 42px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 41px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 41px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 42px; }
+    }
+
+    /* 竖屏紧凑高度（例如文章内嵌 520px 高 iframe） */
+    @media screen and (max-height: 560px) and (orientation: portrait) {
+      body.handheld-mode #screen-box {
+        max-height: 43dvh;
+      }
+
+      body.handheld-mode #dpad-zone {
+        width: 128px;
+        height: 128px;
+      }
+
+      body.handheld-mode .dpad-cross {
+        transform: scale(0.88);
+      }
+
+      body.handheld-mode #ab-zone.mode-2btn {
+        width: 132px;
+        height: 112px;
+      }
+
+      body.handheld-mode #ab-zone.mode-2btn .action-btn {
+        width: 56px;
+        height: 56px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn {
+        width: 134px;
+        height: 132px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn .action-btn {
+        width: 46px;
+        height: 46px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 44px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 43px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 43px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 44px; }
+    }
+
+    /* 轻提示气泡 */
+    #toast {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 95;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <button id="mode-toggle" type="button">🎮 虚拟手柄</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="app">
+    <div id="screen-stage">
+      <div id="screen-box">
+        <div id="game"></div>
+        <div id="start-overlay">
+          <span class="game-badge" id="game-badge">复古掌机 · 手机电脑双端适配</span>
+          <h1 class="game-title" id="game-title">正在读取游戏信息…</h1>
+          <p class="game-tip" id="start-tip">手机使用掌机虚拟键（支持多点触控与横竖屏无遮挡游玩）</p>
+          <button id="start-btn" type="button" disabled>▶ 点击开始游戏</button>
+          <div id="loading-status">正在加载开源模拟器核心，请稍候…</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mid-bar">
+      <button class="fn-btn primary" type="button" id="btn-select" data-btn="2">SELECT</button>
+      <button class="fn-btn primary" type="button" id="btn-start" data-btn="3">START</button>
+      <button class="fn-btn" type="button" id="btn-save">存档</button>
+      <button class="fn-btn" type="button" id="btn-load">读档</button>
+      <button class="fn-btn" type="button" id="btn-mute">🔊</button>
+      <button class="fn-btn" type="button" id="btn-fs">⛶</button>
+    </div>
+
+    <div id="btn-l-wrap">
+      <button class="shoulder-btn" type="button" id="btn-l" data-btn="10">L</button>
+    </div>
+
+    <div id="btn-r-wrap">
+      <button class="shoulder-btn" type="button" id="btn-r" data-btn="11">R</button>
+    </div>
+
+    <div id="left-pad-wrap">
+      <div id="dpad-zone" aria-label="方向键">
+        <div class="dpad-cross">
+          <div class="dpad-arm dpad-up" id="dpad-4">▲</div>
+          <div class="dpad-arm dpad-down" id="dpad-5">▼</div>
+          <div class="dpad-arm dpad-left" id="dpad-6">◀</div>
+          <div class="dpad-arm dpad-right" id="dpad-7">▶</div>
+          <div class="dpad-center"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="right-pad-wrap">
+      <div id="ab-zone" class="mode-2btn" aria-label="动作按键">
+        <div class="action-btn" id="btn-x" data-btn="9">
+          <span class="key-letter" id="lbl-x-main">X</span>
+          <span class="key-sub" id="lbl-x-sub"></span>
+        </div>
+        <div class="action-btn" id="btn-y" data-btn="1">
+          <span class="key-letter" id="lbl-y-main">Y</span>
+          <span class="key-sub" id="lbl-y-sub"></span>
+        </div>
+        <div class="action-btn" id="btn-b" data-btn="0">
+          <span class="key-letter" id="lbl-b-main">B</span>
+          <span class="key-sub" id="lbl-b-sub"></span>
+        </div>
+        <div class="action-btn" id="btn-a" data-btn="8">
+          <span class="key-letter" id="lbl-a-main">A</span>
+          <span class="key-sub" id="lbl-a-sub"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.addEventListener('touchstart', function () { }, { passive: true });
+
+      const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+      const isSmallScreen = Math.min(window.innerWidth, window.innerHeight) <= 500;
+
+      if (isMobileUA || isCoarsePointer || isSmallScreen) {
+        document.body.classList.add('handheld-mode');
+      }
+
+      document.getElementById('mode-toggle').addEventListener('click', function () {
+        document.body.classList.toggle('handheld-mode');
+        refreshCanvasLayout();
+      });
+
+      function refreshCanvasLayout() {
+        const canvas = document.querySelector('#game canvas');
+        if (canvas) {
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+          canvas.style.objectFit = 'contain';
+        }
+        if (window.EJS_emulator && typeof window.EJS_emulator.handleResize === 'function') {
+          try { window.EJS_emulator.handleResize(); } catch (e) { }
+        }
+      }
+
+      window.addEventListener('resize', refreshCanvasLayout);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(refreshCanvasLayout, 180);
+        setTimeout(refreshCanvasLayout, 450);
+      });
+
+      // Toast 提示
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg, duration) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, duration || 1800);
+      }
+
+      function buzz(ms) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms || 10); } catch (e) { }
+        }
+      }
+
+      // 底层输入派发
+      const pressedMap = new Map();
+      function setButtonState(btnIndex, isDown) {
+        const prev = !!pressedMap.get(btnIndex);
+        if (prev === isDown) return;
+        pressedMap.set(btnIndex, isDown);
+        if (isDown) buzz(10);
+
+        const emu = window.EJS_emulator;
+        if (emu && emu.gameManager && typeof emu.gameManager.simulateInput === 'function') {
+          emu.gameManager.simulateInput(0, btnIndex, isDown ? 1 : 0);
+        }
+      }
+
+      // IndexedDB 独立槽位存档
+      let currentGameId = 'default';
+      function openStateDB() {
+        return new Promise(function (resolve, reject) {
+          const req = indexedDB.open('wenblog_retro_states', 1);
+          req.onupgradeneeded = function () {
+            if (!req.result.objectStoreNames.contains('states')) {
+              req.result.createObjectStore('states');
+            }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      async function saveStateToDB(uint8) {
+        const db = await openStateDB();
+        return new Promise(function (resolve, reject) {
+          const tx = db.transaction('states', 'readwrite');
+          tx.objectStore('states').put(uint8, 'slot_' + currentGameId);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { reject(tx.error); };
+        });
+      }
+
+      async function loadStateFromDB() {
+        const db = await openStateDB();
+        return new Promise(function (resolve, reject) {
+          const tx = db.transaction('states', 'readonly');
+          const req = tx.objectStore('states').get('slot_' + currentGameId);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      // ========================
+      // 1. 十字方向键（多点触控 + 滑动切方向）
+      // ========================
+      const dpadZone = document.getElementById('dpad-zone');
+      const dpadEls = {
+        4: document.getElementById('dpad-4'),
+        5: document.getElementById('dpad-5'),
+        6: document.getElementById('dpad-6'),
+        7: document.getElementById('dpad-7')
+      };
+      let dpadTouchId = null;
+      let dpadMouseDown = false;
+
+      function updateDpadFromPoint(clientX, clientY) {
+        const rect = dpadZone.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const deadzone = rect.width * 0.12;
+
+        const next = { 4: false, 5: false, 6: false, 7: false };
+        if (dist > deadzone) {
+          const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          if (angle > -157.5 && angle < -22.5) next[4] = true;
+          if (angle > 22.5 && angle < 157.5) next[5] = true;
+          if (angle > 112.5 || angle < -112.5) next[6] = true;
+          if (angle > -67.5 && angle < 67.5) next[7] = true;
+        }
+
+        [4, 5, 6, 7].forEach(function (idx) {
+          dpadEls[idx].classList.toggle('active', next[idx]);
+          setButtonState(idx, next[idx]);
+        });
+      }
+
+      function clearDpad() {
+        [4, 5, 6, 7].forEach(function (idx) {
+          dpadEls[idx].classList.remove('active');
+          setButtonState(idx, false);
+        });
+      }
+
+      dpadZone.addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        if (dpadTouchId === null && e.changedTouches.length > 0) {
+          const t = e.changedTouches[0];
+          dpadTouchId = t.identifier;
+          updateDpadFromPoint(t.clientX, t.clientY);
+        }
+      }, { passive: false });
+
+      dpadZone.addEventListener('touchmove', function (e) {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          if (t.identifier === dpadTouchId) {
+            updateDpadFromPoint(t.clientX, t.clientY);
+            break;
+          }
+        }
+      }, { passive: false });
+
+      function endDpadTouch(e) {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          if (e.changedTouches[i].identifier === dpadTouchId) {
+            dpadTouchId = null;
+            clearDpad();
+            break;
+          }
+        }
+      }
+      dpadZone.addEventListener('touchend', endDpadTouch, { passive: false });
+      dpadZone.addEventListener('touchcancel', endDpadTouch, { passive: false });
+
+      dpadZone.addEventListener('mousedown', function (e) {
+        dpadMouseDown = true;
+        updateDpadFromPoint(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (dpadMouseDown) updateDpadFromPoint(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', function () {
+        if (dpadMouseDown) {
+          dpadMouseDown = false;
+          clearDpad();
+        }
+      });
+
+      // ========================
+      // 2. 右侧动作键区（统一支持 2键 / 4键 多指与滑按）
+      // ========================
+      const abZone = document.getElementById('ab-zone');
+      const actionBtns = [
+        { el: document.getElementById('btn-b'), idx: 0 },
+        { el: document.getElementById('btn-y'), idx: 1 },
+        { el: document.getElementById('btn-a'), idx: 8 },
+        { el: document.getElementById('btn-x'), idx: 9 }
+      ];
+      const abTouches = new Map();
+      let abMouseDown = false;
+
+      function syncActionButtons() {
+        const is4Btn = abZone.classList.contains('mode-4btn');
+        const pad = is4Btn ? 6 : 12;
+        const activeState = { 0: false, 1: false, 8: false, 9: false };
+
+        abTouches.forEach(function (pt) {
+          actionBtns.forEach(function (b) {
+            if (!is4Btn && (b.idx === 1 || b.idx === 9)) return;
+            const r = b.el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) return;
+            if (pt.x >= r.left - pad && pt.x <= r.right + pad && pt.y >= r.top - pad && pt.y <= r.bottom + pad) {
+              activeState[b.idx] = true;
+            }
+          });
+        });
+
+        actionBtns.forEach(function (b) {
+          const down = !!activeState[b.idx];
+          b.el.classList.toggle('active', down);
+          setButtonState(b.idx, down);
+        });
+      }
+
+      abZone.addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          abTouches.set(t.identifier, { x: t.clientX, y: t.clientY });
+        }
+        syncActionButtons();
+      }, { passive: false });
+
+      abZone.addEventListener('touchmove', function (e) {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          if (abTouches.has(t.identifier)) {
+            abTouches.set(t.identifier, { x: t.clientX, y: t.clientY });
+          }
+        }
+        syncActionButtons();
+      }, { passive: false });
+
+      function endABTouch(e) {
+        e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          abTouches.delete(e.changedTouches[i].identifier);
+        }
+        syncActionButtons();
+      }
+      abZone.addEventListener('touchend', endABTouch, { passive: false });
+      abZone.addEventListener('touchcancel', endABTouch, { passive: false });
+
+      abZone.addEventListener('mousedown', function (e) {
+        abMouseDown = true;
+        abTouches.set('mouse', { x: e.clientX, y: e.clientY });
+        syncActionButtons();
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (abMouseDown) {
+          abTouches.set('mouse', { x: e.clientX, y: e.clientY });
+          syncActionButtons();
+        }
+      });
+      window.addEventListener('mouseup', function () {
+        if (abMouseDown) {
+          abMouseDown = false;
+          abTouches.delete('mouse');
+          syncActionButtons();
+        }
+      });
+
+      // ========================
+      // 3. SELECT / START / L / R 按钮绑定
+      // ========================
+      function bindMomentaryButton(el) {
+        const idx = parseInt(el.getAttribute('data-btn'), 10);
+        const press = function (e) {
+          e.preventDefault();
+          el.classList.add('active');
+          setButtonState(idx, true);
+        };
+        const release = function (e) {
+          e.preventDefault();
+          el.classList.remove('active');
+          setButtonState(idx, false);
+        };
+        el.addEventListener('touchstart', press, { passive: false });
+        el.addEventListener('touchend', release, { passive: false });
+        el.addEventListener('touchcancel', release, { passive: false });
+        el.addEventListener('mousedown', press);
+        el.addEventListener('mouseup', release);
+        el.addEventListener('mouseleave', release);
+      }
+
+      document.querySelectorAll('#mid-bar [data-btn], .shoulder-btn[data-btn]').forEach(bindMomentaryButton);
+
+      // 存档 / 读档 / 静音 / 全屏
+      let memSavedState = null;
+      document.getElementById('btn-save').addEventListener('click', async function () {
+        const emu = window.EJS_emulator;
+        if (!emu || !emu.gameManager || typeof emu.gameManager.getState !== 'function') {
+          showToast('请先点击开始游戏');
+          return;
+        }
+        try {
+          const state = emu.gameManager.getState();
+          memSavedState = new Uint8Array(state);
+          await saveStateToDB(memSavedState);
+          buzz(18);
+          showToast('✅ 已保存进度');
+        } catch (err) {
+          console.error(err);
+          showToast('存档成功（当前会话）');
+        }
+      });
+
+      document.getElementById('btn-load').addEventListener('click', async function () {
+        const emu = window.EJS_emulator;
+        if (!emu || !emu.gameManager || typeof emu.gameManager.loadState !== 'function') {
+          showToast('请先点击开始游戏');
+          return;
+        }
+        try {
+          let state = await loadStateFromDB();
+          if (!state) state = memSavedState;
+          if (!state) {
+            showToast('暂无存档记录');
+            return;
+          }
+          emu.gameManager.loadState(state instanceof Uint8Array ? state : new Uint8Array(state));
+          buzz(18);
+          showToast('📂 已读取进度');
+        } catch (err) {
+          console.error(err);
+          showToast('读档失败，请重试');
+        }
+      });
+
+      let isMuted = false;
+      const muteBtn = document.getElementById('btn-mute');
+      muteBtn.addEventListener('click', function () {
+        const emu = window.EJS_emulator;
+        if (!emu) {
+          showToast('请先点击开始游戏');
+          return;
+        }
+        isMuted = !isMuted;
+        if (typeof emu.setVolume === 'function') {
+          emu.setVolume(isMuted ? 0 : 0.7);
+        }
+        muteBtn.textContent = isMuted ? '🔇' : '🔊';
+        showToast(isMuted ? '已静音' : '已开启声音');
+      });
+
+      document.getElementById('btn-fs').addEventListener('click', function () {
+        const root = document.documentElement;
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (root.requestFullscreen) {
+            root.requestFullscreen().catch(function () {
+              window.open(window.location.href, '_blank');
+            });
+          } else if (root.webkitRequestFullscreen) {
+            root.webkitRequestFullscreen();
+          } else {
+            window.open(window.location.href, '_blank');
+          }
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      });
+
+      // ========================
+      // 4. 加载游戏配置表并按机种渲染虚拟手柄
+      // ========================
+      function buildDefaultControls(customKeys) {
+        const all = {};
+        for (let p = 0; p < 4; p++) {
+          all[p] = {};
+          for (let i = 0; i < 30; i++) {
+            all[p][i] = { value: '', value2: '' };
+          }
+        }
+        const gpMap = {
+          0: 'BUTTON_2', 1: 'BUTTON_4', 2: 'SELECT', 3: 'START',
+          4: 'DPAD_UP', 5: 'DPAD_DOWN', 6: 'DPAD_LEFT', 7: 'DPAD_RIGHT',
+          8: 'BUTTON_1', 9: 'BUTTON_3', 10: 'LEFT_TOP_SHOULDER', 11: 'RIGHT_TOP_SHOULDER'
+        };
+        const keys = customKeys || { 0: 'j', 8: 'k', 1: 'u', 9: 'i', 10: 'q', 11: 'e', 2: 'v', 3: 'enter', 4: 'w', 5: 's', 6: 'a', 7: 'd' };
+        Object.keys(keys).forEach(function (k) {
+          const idx = parseInt(k, 10);
+          all[0][idx] = { value: keys[k], value2: gpMap[idx] || '' };
+        });
+        return all;
+      }
+
+      function setBtnLabel(mainId, subId, defaultLetter, labelText) {
+        const mainEl = document.getElementById(mainId);
+        const subEl = document.getElementById(subId);
+        if (!labelText) {
+          mainEl.textContent = defaultLetter;
+          subEl.textContent = '';
+          return;
+        }
+        const parts = labelText.split(/\s+/);
+        if (parts.length >= 2 && /^[A-Z0-9I]+$/i.test(parts[0])) {
+          mainEl.textContent = parts[0];
+          subEl.textContent = parts.slice(1).join(' ');
+        } else {
+          mainEl.textContent = defaultLetter;
+          subEl.textContent = labelText;
+        }
+      }
+
+      let activeGame = null;
+      const startBtn = document.getElementById('start-btn');
+      const loadingStatus = document.getElementById('loading-status');
+      const startOverlay = document.getElementById('start-overlay');
+
+      function applyGameConfig(id, cfg) {
+        currentGameId = id;
+        activeGame = cfg;
+        document.title = cfg.title + ' · 在线玩';
+        document.getElementById('game-badge').textContent = cfg.platform + ' · 手机电脑双端适配';
+        document.getElementById('game-title').textContent = cfg.title;
+        document.getElementById('start-tip').innerHTML =
+          '手机使用掌机虚拟键（支持竖屏/横屏无遮挡与多点触控）<br>' + (cfg.pcTip || '');
+
+        const labels = cfg.labels || {};
+        document.getElementById('btn-select').textContent = labels.select || 'SELECT';
+        document.getElementById('btn-start').textContent = labels.start || 'START';
+
+        // 切换 L/R 肩键显示
+        const hasShoulders = cfg.layout === 'gba' || cfg.layout === 'snes';
+        document.body.classList.toggle('has-shoulders', hasShoulders);
+        if (hasShoulders) {
+          document.getElementById('btn-l').textContent = labels.l || 'L';
+          document.getElementById('btn-r').textContent = labels.r || 'R';
+        }
+
+        // 切换 2键 / 4键 布局
+        const is4Btn = cfg.layout === 'snes' || cfg.layout === 'arcade4';
+        abZone.classList.toggle('mode-4btn', is4Btn);
+        abZone.classList.toggle('mode-2btn', !is4Btn);
+
+        if (cfg.layout === 'arcade4') {
+          setBtnLabel('lbl-b-main', 'lbl-b-sub', 'A', labels.b);
+          setBtnLabel('lbl-a-main', 'lbl-a-sub', 'B', labels.a);
+          setBtnLabel('lbl-y-main', 'lbl-y-sub', 'C', labels.y);
+          setBtnLabel('lbl-x-main', 'lbl-x-sub', 'D', labels.x);
+        } else {
+          setBtnLabel('lbl-b-main', 'lbl-b-sub', 'B', labels.b);
+          setBtnLabel('lbl-a-main', 'lbl-a-sub', 'A', labels.a);
+          setBtnLabel('lbl-y-main', 'lbl-y-sub', 'Y', labels.y);
+          setBtnLabel('lbl-x-main', 'lbl-x-sub', 'X', labels.x);
+        }
+
+        startBtn.disabled = false;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const reqId = params.get('id') || 'excitebike';
+
+      fetch('./games.json')
+        .then(function (r) { return r.json(); })
+        .then(function (map) {
+          if (!map[reqId]) {
+            document.getElementById('game-title').textContent = '未找到该游戏配置';
+            document.getElementById('start-tip').textContent = '请返回博客游戏列表重新进入。';
+            return;
+          }
+          applyGameConfig(reqId, map[reqId]);
+        })
+        .catch(function () {
+          document.getElementById('game-title').textContent = '游戏清单加载失败';
+          document.getElementById('start-tip').textContent = '请刷新页面重试。';
+        });
+
+      let started = false;
+      startBtn.addEventListener('click', async function () {
+        if (started || !activeGame) return;
+        started = true;
+        startBtn.style.display = 'none';
+        loadingStatus.style.display = 'block';
+        loadingStatus.textContent = '正在检测游戏资源并加载模拟器核心…';
+
+        // 若 ROM 为跨域 R2 链接，预先检测 CORS 是否已放行，避免黑屏干等
+        if (/^https?:\/\//i.test(activeGame.rom) && !activeGame.rom.startsWith(window.location.origin)) {
+          try {
+            const probe = await fetch(activeGame.rom, { method: 'HEAD', mode: 'cors' });
+            if (!probe.ok) throw new Error('HTTP ' + probe.status);
+          } catch (corsErr) {
+            loadingStatus.innerHTML =
+              '⚠️ 无法跨域读取游戏 ROM，请确认 Cloudflare R2 存储桶已配置 CORS 规则允许 <b>https://831014.xyz</b> 访问，保存后刷新即可游玩。';
+            startBtn.style.display = 'inline-block';
+            startBtn.textContent = '↻ 重新加载';
+            started = false;
+            return;
+          }
+        }
+
+        loadingStatus.textContent = '正在加载开源模拟器核心，请稍候…';
+
+        window.EJS_player = '#game';
+        window.EJS_core = activeGame.core;
+        window.EJS_gameUrl = activeGame.rom;
+        if (activeGame.bios) {
+          window.EJS_biosUrl = activeGame.bios;
+        }
+        window.EJS_gameName = activeGame.gameName || activeGame.title;
+        window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+        window.EJS_language = 'zh-CN';
+        window.EJS_color = '#ff5722';
+        window.EJS_startOnLoaded = true;
+        window.EJS_defaultControls = buildDefaultControls(activeGame.keys);
+
+        window.EJS_onGameStart = function () {
+          startOverlay.style.display = 'none';
+          refreshCanvasLayout();
+          setTimeout(refreshCanvasLayout, 300);
+          const readyTip = activeGame.core === 'fbneo'
+            ? '游戏已就绪，先点【投币】再点【开始】！'
+            : '游戏已就绪，按 START 开始！';
+          showToast(readyTip, 2400);
+        };
+
+        const loader = document.createElement('script');
+        loader.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+        loader.onerror = function () {
+          loadingStatus.textContent = '模拟器核心加载失败，请检查网络后重试';
+          startBtn.style.display = 'inline-block';
+          started = false;
+        };
+        document.body.appendChild(loader);
+      });
+    })();
+  </script>
+</body>
+
+</html>
