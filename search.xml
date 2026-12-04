@@ -43,7 +43,7 @@
       <link href="/posts/fcexcitebike/"/>
       <url>/posts/fcexcitebike/</url>
       
-        <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><span id="more"></span><h2 id="🎮-游戏画面"><a href="#🎮-游戏画面" class="headerlink" title="🎮 游戏画面"></a>🎮 游戏画面</h2><div class="game-wrapper">    <iframe src="https://rom.831014.xyz/fc/Excitebike/index.html" width="100%" height="600" frameborder="0" scrolling="no" allowfullscreen></iframe></div><div style="text-align: center; margin-top: 15px;">    <a href="https://rom.831014.xyz/fc/Excitebike/index.html" target="_blank" class="fullscreen-btn">🚀 进入全屏模式 (解决卡顿/显示不全)</a></div><hr><h2 id="🛠️-操作说明"><a href="#🛠️-操作说明" class="headerlink" title="🛠️ 操作说明"></a>🛠️ 操作说明</h2><table><thead><tr><th align="left">动作</th><th align="left">电脑按键</th></tr></thead><tbody><tr><td align="left"><strong>方向控制（倾斜&#x2F;变道）</strong></td><td align="left"><strong>W S A D</strong></td></tr><tr><td align="left"><strong>油门（正常加速）</strong></td><td align="left"><strong>J</strong> 键</td></tr><tr><td align="left"><strong>加速（涡轮加速&#x2F;过热危险）</strong></td><td align="left"><strong>K</strong> 键</td></tr><tr><td align="left"><strong>选关&#x2F;暂停</strong></td><td align="left"><strong>Enter</strong> 键</td></tr></tbody></table><div class="note blue icon-padding flat"><i class="note-icon far fa-lightbulb"></i><p><strong>提示</strong>：</p><ol><li><strong>激活按键</strong>：如果按键无效，请先点击一下游戏画面并确认浏览器是否使用了 Global Speed 等插件导致按键冲突。</li><li><strong>即时存读</strong>：随时随地保存进度，不怕刷新页面。</li><li><strong>游戏目标</strong>：控制越野摩托车越过各种障碍物，争取最短时间内到达终点！</li><li><strong>温度控制</strong>：使用K键也就是涡轮加速时，小心屏幕下方的温度计，温度过高会导致摩托车过热抛锚，这时就需要驶过发光散热带来降温。</li><li><strong>多端支持</strong>：适配电脑与手机，多平台畅玩。</li><li><strong>操作优化</strong>：建议将游戏默认按键修改为上方表格的操作说明按键，体验更佳。</li></ol></div><hr><h2 id="🌟-游戏特色"><a href="#🌟-游戏特色" class="headerlink" title="🌟 游戏特色"></a>🌟 游戏特色</h2><ul><li><strong>完美模拟</strong>：FC 红白机原版，经典竞技赛车体验。</li><li><strong>自定义赛道</strong>：游戏包含自带的经典模式以及自定义赛道的设计模式。</li><li><strong>躲避障碍</strong>：各种泥潭、高坡、跨栏，考验你微操作的倾斜技巧！</li></ul><p>祝你玩得愉快！</p>]]></content>
+        <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><span id="more"></span><h2 id="🎮-游戏画面"><a href="#🎮-游戏画面" class="headerlink" title="🎮 游戏画面"></a>🎮 游戏画面</h2><div class="game-wrapper">    <iframe src="/fc/Excitebike/index.html" width="100%" height="600" frameborder="0" scrolling="no" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div><div style="text-align: center; margin-top: 15px;">    <a href="/fc/Excitebike/index.html" target="_blank" class="fullscreen-btn">🚀 手机/电脑全屏游玩（推荐手机点此全屏）</a></div><hr><h2 id="🛠️-操作说明"><a href="#🛠️-操作说明" class="headerlink" title="🛠️ 操作说明"></a>🛠️ 操作说明</h2><table><thead><tr><th align="left">动作</th><th align="left">电脑按键</th><th align="left">手机虚拟键</th></tr></thead><tbody><tr><td align="left"><strong>方向控制（倾斜&#x2F;变道）</strong></td><td align="left"><strong>W S A D</strong></td><td align="left"><strong>左下十字方向键</strong>（支持滑动切方向）</td></tr><tr><td align="left"><strong>油门（正常加速）</strong></td><td align="left"><strong>J</strong> 键</td><td align="left"><strong>右下 A 键（油门）</strong></td></tr><tr><td align="left"><strong>加速（涡轮加速&#x2F;过热危险）</strong></td><td align="left"><strong>K</strong> 键</td><td align="left"><strong>右下 B 键（涡轮）</strong></td></tr><tr><td align="left"><strong>选关&#x2F;暂停</strong></td><td align="left"><strong>Enter</strong> 键</td><td align="left"><strong>中间 START 键</strong></td></tr></tbody></table><div class="note blue icon-padding flat"><i class="note-icon far fa-lightbulb"></i><p><strong>提示</strong>：</p><ol><li><strong>手机游玩</strong>：已适配竖屏掌机与横屏悬浮双模式，支持左手控方向、右手按油门&#x2F;涡轮的多点触控，中间功能栏可直接点 <strong>存档 &#x2F; 读档 &#x2F; 静音 &#x2F; 全屏</strong>；点击上方红色按钮可进入独立全屏页面，手感更佳。</li><li><strong>激活按键</strong>：电脑端如果按键无效，请先点击一下游戏画面并确认浏览器是否使用了 Global Speed 等插件导致按键冲突。</li><li><strong>即时存读</strong>：随时随地保存进度，不怕刷新页面。</li><li><strong>游戏目标</strong>：控制越野摩托车越过各种障碍物，争取最短时间内到达终点！</li><li><strong>温度控制</strong>：使用 K 键 &#x2F; B 键涡轮加速时，小心屏幕下方的温度计，温度过高会导致摩托车过热抛锚，这时就需要驶过发光散热带来降温。</li></ol></div><hr><h2 id="🌟-游戏特色"><a href="#🌟-游戏特色" class="headerlink" title="🌟 游戏特色"></a>🌟 游戏特色</h2><ul><li><strong>完美模拟</strong>：FC 红白机原版，经典竞技赛车体验。</li><li><strong>自定义赛道</strong>：游戏包含自带的经典模式以及自定义赛道的设计模式。</li><li><strong>躲避障碍</strong>：各种泥潭、高坡、跨栏，考验你微操作的倾斜技巧！</li></ul><p>祝你玩得愉快！</p>]]></content>
       
       
       <categories>
@@ -164,9 +164,9 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> 马戏团 </tag>
             
@@ -199,11 +199,11 @@
             
             <tag> 红白机 </tag>
             
+            <tag> 在线玩 </tag>
+            
             <tag> 射击 </tag>
             
             <tag> 坦克大战 </tag>
-            
-            <tag> 在线玩 </tag>
             
         </tags>
       
@@ -337,9 +337,9 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> 松鼠大作战 </tag>
             
@@ -372,9 +372,9 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> 松鼠大作战 </tag>
             
@@ -469,15 +469,15 @@
       
         <tags>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
             
-            <tag> GBC </tag>
+            <tag> 在线玩 </tag>
             
             <tag> 马里奥 </tag>
             
             <tag> Super Mario </tag>
+            
+            <tag> GBC </tag>
             
             <tag> GameBoyColor </tag>
             
@@ -508,9 +508,9 @@
       
         <tags>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> GBA </tag>
             
@@ -549,13 +549,13 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
             
             <tag> 兔宝宝 </tag>
             
             <tag> Tiny Toon </tag>
+            
+            <tag> 在线玩 </tag>
             
         </tags>
       
@@ -586,9 +586,9 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> 猫捉老鼠 </tag>
             
@@ -658,9 +658,9 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> 快打旋风 </tag>
             
@@ -693,9 +693,9 @@
             
             <tag> 红白机 </tag>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> 气球大战 </tag>
             
@@ -724,9 +724,9 @@
       
         <tags>
             
-            <tag> 射击 </tag>
-            
             <tag> 在线玩 </tag>
+            
+            <tag> 射击 </tag>
             
             <tag> SFC </tag>
             
@@ -794,9 +794,9 @@
       
         <tags>
             
-            <tag> 在线玩 </tag>
-            
             <tag> 动作 </tag>
+            
+            <tag> 在线玩 </tag>
             
             <tag> PCE </tag>
             
