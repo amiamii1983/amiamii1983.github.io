@@ -247,9 +247,9 @@
     "core": "fbneo",
     "layout": "arcade4",
     "rom": "https://rom.831014.xyz/arcade/shocktro/shocktro.zip",
-    "bios": "/arcade/neogeo.zip",
+    "bios": "neogeo.zip",
     "gameName": "Shock Troopers",
-    "labels": { "b": "A 射击", "a": "B 闪避", "y": "C 投弹", "x": "D 换人", "select": "🪙投币", "start": "开始" },
+    "labels": { "b": "A 射击", "a": "B 闪避", "y": "C 投弹", "x": "D 换人", "select": "投币", "start": "开始" },
     "keys": { "0": "j", "8": "k", "1": "l", "9": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
     "pcTip": "电脑：V 投币 · Enter 开始 · WASD 移动 · J 射击 · K 闪避 · L 投弹"
   },
@@ -259,9 +259,9 @@
     "core": "fbneo",
     "layout": "arcade4",
     "rom": "https://rom.831014.xyz/arcade/shocktr2/shocktr2.zip",
-    "bios": "/arcade/neogeo.zip",
+    "bios": "neogeo.zip",
     "gameName": "Shock Troopers 2nd Squad",
-    "labels": { "b": "A 射击", "a": "B 跳跃", "y": "C 投弹", "x": "D 特殊", "select": "🪙投币", "start": "开始" },
+    "labels": { "b": "A 射击", "a": "B 跳跃", "y": "C 投弹", "x": "D 特殊", "select": "投币", "start": "开始" },
     "keys": { "0": "j", "8": "k", "1": "l", "9": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
     "pcTip": "电脑：V 投币 · Enter 开始 · WASD 移动 · J/K/L 动作"
   },
@@ -271,9 +271,9 @@
     "core": "fbneo",
     "layout": "arcade4",
     "rom": "https://rom.831014.xyz/arcade/twinspri/twinspri.zip",
-    "bios": "/arcade/neogeo.zip",
+    "bios": "neogeo.zip",
     "gameName": "Twinkle Star Sprites",
-    "labels": { "b": "A 射击", "a": "B 炸弹", "y": "C", "x": "D", "select": "🪙投币", "start": "开始" },
+    "labels": { "b": "A 射击", "a": "B 炸弹", "y": "C", "x": "D", "select": "投币", "start": "开始" },
     "keys": { "0": "j", "8": "k", "1": "l", "9": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
     "pcTip": "电脑：V 投币 · Enter 开始 · WASD 移动 · J 射击 · K 炸弹"
   },
@@ -284,7 +284,7 @@
     "layout": "arcade2",
     "rom": "https://rom.831014.xyz/arcade/PUZZLE-BOBBLE/pbobble.zip",
     "gameName": "Puzzle Bobble",
-    "labels": { "b": "发射", "a": "发射", "select": "🪙投币", "start": "开始" },
+    "labels": { "b": "发射", "a": "发射", "select": "投币", "start": "开始" },
     "keys": { "0": "j", "8": "k", "2": "5", "3": "1", "4": "w", "5": "s", "6": "a", "7": "d" },
     "pcTip": "电脑：5 投币 · 1 开始 · WASD 瞄准 · J/K 发射泡泡"
   },
@@ -295,7 +295,7 @@
     "layout": "arcade2",
     "rom": "https://rom.831014.xyz/arcade/SUPER-PUZZLE%20FIGHTER-II-TURBO/spf2t.zip",
     "gameName": "Super Puzzle Fighter II Turbo",
-    "labels": { "b": "左旋", "a": "右旋", "select": "🪙投币", "start": "开始" },
+    "labels": { "b": "左旋", "a": "右旋", "select": "投币", "start": "开始" },
     "keys": { "0": "j", "8": "k", "1": "u", "9": "i", "2": "5", "3": "1", "4": "w", "5": "s", "6": "a", "7": "d" },
     "pcTip": "电脑：5 投币 · 1 开始 · WASD 移动 · J/K 旋转方块"
   },
@@ -306,7 +306,7 @@
     "layout": "arcade4",
     "rom": "https://rom.831014.xyz/arcade/SUPER-GEM%20-FIGHTER-%20MINIMIX/sgemf.zip",
     "gameName": "Super Gem Fighter Mini Mix",
-    "labels": { "b": "拳", "a": "脚", "y": "特技", "x": "挑衅", "select": "🪙投币", "start": "开始" },
+    "labels": { "b": "拳", "a": "脚", "y": "特技", "x": "挑衅", "select": "投币", "start": "开始" },
     "keys": { "0": "j", "8": "k", "1": "u", "9": "i", "2": "5", "3": "1", "4": "w", "5": "s", "6": "a", "7": "d" },
     "pcTip": "电脑：5 投币 · 1 开始 · WASD 移动 · J 拳 · K 脚 · U 特技"
   }
