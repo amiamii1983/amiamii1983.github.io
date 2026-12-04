@@ -1183,7 +1183,7 @@
       function applyGameConfig(id, cfg) {
         currentGameId = id;
         activeGame = cfg;
-        document.title = cfg.title + ' · 在线玩';
+        document.title = cfg.title + ' | 文之物语';
         document.getElementById('game-badge').textContent = cfg.platform + ' · 手机电脑双端适配';
         document.getElementById('game-title').textContent = cfg.title;
         document.getElementById('start-tip').innerHTML =
@@ -1240,28 +1240,10 @@
         });
 
       let started = false;
-      startBtn.addEventListener('click', async function () {
+      startBtn.addEventListener('click', function () {
         if (started || !activeGame) return;
         started = true;
         startBtn.style.display = 'none';
-        loadingStatus.style.display = 'block';
-        loadingStatus.textContent = '正在检测游戏资源并加载模拟器核心…';
-
-        // 若 ROM 为跨域 R2 链接，预先检测 CORS 是否已放行，避免黑屏干等
-        if (/^https?:\/\//i.test(activeGame.rom) && !activeGame.rom.startsWith(window.location.origin)) {
-          try {
-            const probe = await fetch(activeGame.rom, { method: 'HEAD', mode: 'cors' });
-            if (!probe.ok) throw new Error('HTTP ' + probe.status);
-          } catch (corsErr) {
-            loadingStatus.innerHTML =
-              '⚠️ 无法跨域读取游戏 ROM，请确认 Cloudflare R2 存储桶已配置 CORS 规则允许 <b>https://831014.xyz</b> 访问，保存后刷新即可游玩。';
-            startBtn.style.display = 'inline-block';
-            startBtn.textContent = '↻ 重新加载';
-            started = false;
-            return;
-          }
-        }
-
         startOverlay.style.display = 'none';
 
         window.EJS_player = '#game';
