@@ -1,0 +1,1 @@
+document.addEventListener("play",function(e){if(e.target.tagName==="VIDEO"||e.target.tagName==="AUDIO"){const a=document.querySelectorAll("meting-js");a.forEach(e=>{if(e.ap){e.ap.pause()}});if(typeof ap!=="undefined"&&ap.pause){ap.pause()}}},true);
