@@ -339,13 +339,13 @@
       transform: scale(0.95);
     }
 
-    /* 左侧十字方向键 */
+    /* 左侧分离式四向方向键（放大热区 + 独立留白防误触） */
     #dpad-zone {
       position: relative;
-      width: 142px;
-      height: 142px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 70%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
@@ -355,53 +355,49 @@
 
     .dpad-cross {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 148px;
+      height: 148px;
       pointer-events: none;
     }
 
     .dpad-arm {
       position: absolute;
-      background: linear-gradient(180deg, #3a4152 0%, #252a36 100%);
-      border: 1px solid #4d566b;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #3c4558 0%, #262c39 100%);
+      border: 1px solid #535e77;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #9aa4b2;
-      font-size: 0.7rem;
-      transition: background 0.05s ease, color 0.05s ease;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      transition: background 0.05s ease, color 0.05s ease, transform 0.05s ease, box-shadow 0.05s ease;
     }
 
-    .dpad-up { top: 0; left: 39px; width: 40px; height: 42px; border-radius: 8px 8px 0 0; border-bottom: none; }
-    .dpad-down { bottom: 0; left: 39px; width: 40px; height: 42px; border-radius: 0 0 8px 8px; border-top: none; }
-    .dpad-left { left: 0; top: 39px; width: 42px; height: 40px; border-radius: 8px 0 0 8px; border-right: none; }
-    .dpad-right { right: 0; top: 39px; width: 42px; height: 40px; border-radius: 0 8px 8px 0; border-left: none; }
+    .dpad-up { top: 0; left: 50px; }
+    .dpad-down { bottom: 0; left: 50px; }
+    .dpad-left { left: 0; top: 50px; }
+    .dpad-right { right: 0; top: 50px; }
 
     .dpad-center {
       position: absolute;
-      left: 39px;
-      top: 39px;
-      width: 40px;
-      height: 40px;
-      background: #2b303d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dpad-center::after {
-      content: "";
-      width: 15px;
-      height: 15px;
+      left: 50%;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: radial-gradient(circle, #1e222b 0%, #313847 100%);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .dpad-arm.active {
       background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
       border-color: #ffab91;
       color: #fff;
+      transform: scale(0.92);
       box-shadow: 0 0 14px var(--accent-glow);
     }
 
@@ -516,7 +512,7 @@
         max-width: none;
         width: 100vw;
         height: 100dvh;
-        grid-template-columns: clamp(134px, 21vw, 176px) minmax(0, 1fr) clamp(134px, 21vw, 176px);
+        grid-template-columns: clamp(144px, 21.5vw, 178px) minmax(0, 1fr) clamp(140px, 21vw, 176px);
         grid-template-rows: auto minmax(0, 1fr);
         grid-template-areas:
           "leftshoulder midbar rightshoulder"
@@ -594,13 +590,27 @@
       }
 
       body.handheld-mode #dpad-zone {
-        width: 126px;
-        height: 126px;
+        width: 140px;
+        height: 140px;
       }
 
       body.handheld-mode .dpad-cross {
-        transform: scale(0.88);
+        width: 136px;
+        height: 136px;
+        transform: none;
       }
+
+      body.handheld-mode .dpad-arm {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 0.85rem;
+      }
+
+      body.handheld-mode .dpad-up { top: 0; left: 46px; }
+      body.handheld-mode .dpad-down { bottom: 0; left: 46px; }
+      body.handheld-mode .dpad-left { left: 0; top: 46px; }
+      body.handheld-mode .dpad-right { right: 0; top: 46px; }
 
       body.handheld-mode #ab-zone.mode-2btn {
         width: 126px;
@@ -635,7 +645,7 @@
     /* 平板大屏横屏增强（如 iPad Air M4 独立全屏 1180x820） */
     @media screen and (orientation: landscape) and (min-aspect-ratio: 6 / 5) and (min-height: 601px) {
       body.handheld-mode #app {
-        grid-template-columns: clamp(180px, 19vw, 224px) minmax(0, 1fr) clamp(180px, 19vw, 224px);
+        grid-template-columns: clamp(192px, 19vw, 232px) minmax(0, 1fr) clamp(184px, 19vw, 224px);
         padding:
           max(10px, env(safe-area-inset-top))
           max(18px, env(safe-area-inset-right))
@@ -656,13 +666,27 @@
       }
 
       body.handheld-mode #dpad-zone {
-        width: 158px;
-        height: 158px;
+        width: 176px;
+        height: 176px;
       }
 
       body.handheld-mode .dpad-cross {
-        transform: scale(1.06);
+        width: 172px;
+        height: 172px;
+        transform: none;
       }
+
+      body.handheld-mode .dpad-arm {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        font-size: 1rem;
+      }
+
+      body.handheld-mode .dpad-up { top: 0; left: 58px; }
+      body.handheld-mode .dpad-down { bottom: 0; left: 58px; }
+      body.handheld-mode .dpad-left { left: 0; top: 58px; }
+      body.handheld-mode .dpad-right { right: 0; top: 58px; }
 
       body.handheld-mode #ab-zone.mode-2btn {
         width: 158px;
@@ -700,14 +724,36 @@
         max-height: 43dvh;
       }
 
+      body.handheld-mode #left-pad-wrap {
+        padding: 4px 2px 8px 6px;
+      }
+
+      body.handheld-mode #right-pad-wrap {
+        padding: 4px 6px 8px 2px;
+      }
+
       body.handheld-mode #dpad-zone {
-        width: 128px;
-        height: 128px;
+        width: 140px;
+        height: 140px;
       }
 
       body.handheld-mode .dpad-cross {
-        transform: scale(0.88);
+        width: 136px;
+        height: 136px;
+        transform: none;
       }
+
+      body.handheld-mode .dpad-arm {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 0.85rem;
+      }
+
+      body.handheld-mode .dpad-up { top: 0; left: 46px; }
+      body.handheld-mode .dpad-down { bottom: 0; left: 46px; }
+      body.handheld-mode .dpad-left { left: 0; top: 46px; }
+      body.handheld-mode .dpad-right { right: 0; top: 46px; }
 
       body.handheld-mode #ab-zone.mode-2btn {
         width: 132px;
