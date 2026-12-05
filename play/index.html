@@ -54,11 +54,11 @@
       display: none !important;
     }
 
-    /* 强制 EmulatorJS 内部画布在任意横竖屏容器下完整等比显示（绝不裁剪） */
+    /* 强制 EmulatorJS 内部画布容器在任意横竖屏下完整显示（避免误伤 .ejs_menu_bar 等子层） */
     #game,
-    #game > div,
     .ejs_parent,
-    .ejs_game {
+    .ejs_game,
+    .ejs_canvas_parent {
       width: 100% !important;
       height: 100% !important;
       max-width: 100% !important;
@@ -75,6 +75,7 @@
       object-fit: contain !important;
       object-position: center !important;
       display: block !important;
+      transform: translateZ(0);
     }
 
     /* ============ 电脑端默认布局 ============ */
@@ -102,10 +103,9 @@
     #screen-box {
       position: relative;
       width: 100%;
-      max-width: 860px;
+      max-width: 900px;
       height: 100%;
       max-height: 100%;
-      aspect-ratio: 4 / 3;
       background: #000;
       border-radius: 10px;
       overflow: hidden;
@@ -765,28 +765,89 @@
         document.body.classList.add('handheld-mode');
       }
 
-      document.getElementById('mode-toggle').addEventListener('click', function () {
-        document.body.classList.toggle('handheld-mode');
-        refreshCanvasLayout();
-      });
+      let isDispatchingResize = false;
 
-      function refreshCanvasLayout() {
-        const canvas = document.querySelector('#game canvas');
-        if (canvas) {
-          canvas.style.width = '100%';
-          canvas.style.height = '100%';
-          canvas.style.objectFit = 'contain';
-        }
+      function resumeEmulatorAudio() {
+        try {
+          const emu = window.EJS_emulator;
+          const audioCtx = emu && emu.Module && emu.Module.AL && emu.Module.AL.currentCtx && emu.Module.AL.currentCtx.audioCtx;
+          if (audioCtx && audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+            audioCtx.resume().catch(function () { });
+          }
+        } catch (e) { }
+      }
+
+      function dispatchSafeResize() {
         if (window.EJS_emulator && typeof window.EJS_emulator.handleResize === 'function') {
           try { window.EJS_emulator.handleResize(); } catch (e) { }
         }
+        if (!isDispatchingResize) {
+          isDispatchingResize = true;
+          try {
+            window.dispatchEvent(new Event('resize'));
+          } catch (e) { }
+          setTimeout(function () { isDispatchingResize = false; }, 0);
+        }
+        resumeEmulatorAudio();
       }
 
-      window.addEventListener('resize', refreshCanvasLayout);
-      window.addEventListener('orientationchange', function () {
-        setTimeout(refreshCanvasLayout, 180);
-        setTimeout(refreshCanvasLayout, 450);
+      // 模拟一次真实视口尺寸微调与 GPU 合成层重绘，唤醒内嵌 iframe 中的 WebGL 画布（避免非全屏白屏）
+      function nudgeCanvasResize() {
+        const canvas = document.querySelector('#game canvas');
+        if (!canvas) {
+          dispatchSafeResize();
+          return;
+        }
+        canvas.style.setProperty('width', 'calc(100% - 1px)', 'important');
+        canvas.style.opacity = '0.999';
+        void canvas.offsetWidth;
+        dispatchSafeResize();
+        requestAnimationFrame(function () {
+          canvas.style.removeProperty('width');
+          canvas.style.opacity = '1';
+          void canvas.offsetWidth;
+          dispatchSafeResize();
+        });
+      }
+
+      function refreshCanvasLayout() {
+        if (window.EJS_emulator && typeof window.EJS_emulator.handleResize === 'function') {
+          try { window.EJS_emulator.handleResize(); } catch (e) { }
+        }
+        resumeEmulatorAudio();
+      }
+
+      document.getElementById('mode-toggle').addEventListener('click', function () {
+        document.body.classList.toggle('handheld-mode');
+        nudgeCanvasResize();
       });
+
+      window.addEventListener('resize', function () {
+        if (!isDispatchingResize) refreshCanvasLayout();
+      });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(nudgeCanvasResize, 180);
+        setTimeout(nudgeCanvasResize, 450);
+      });
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+        document.addEventListener(ev, function () {
+          setTimeout(nudgeCanvasResize, 60);
+          setTimeout(dispatchSafeResize, 260);
+        });
+      });
+      document.addEventListener('pointerdown', resumeEmulatorAudio, { passive: true });
+      document.addEventListener('keydown', resumeEmulatorAudio, { passive: true });
+
+      if (typeof ResizeObserver === 'function') {
+        const screenBoxEl = document.getElementById('screen-box');
+        if (screenBoxEl) {
+          new ResizeObserver(function () {
+            if (window.EJS_emulator && window.EJS_emulator.started) {
+              dispatchSafeResize();
+            }
+          }).observe(screenBoxEl);
+        }
+      }
 
       // Toast 提示
       const toastEl = document.getElementById('toast');
@@ -1264,12 +1325,15 @@
 
         window.EJS_onGameStart = function () {
           startOverlay.style.display = 'none';
-          refreshCanvasLayout();
-          setTimeout(refreshCanvasLayout, 300);
-          const readyTip = activeGame.core === 'fbneo'
+          requestAnimationFrame(function () {
+            nudgeCanvasResize();
+          });
+          setTimeout(nudgeCanvasResize, 350);
+          setTimeout(dispatchSafeResize, 1200);
+          const readyTip = activeGame.bootTip || (activeGame.core === 'fbneo'
             ? '游戏已就绪，先点【投币】再点【开始】！'
-            : '游戏已就绪，按 START 开始！';
-          showToast(readyTip, 2400);
+            : '游戏已就绪，按 START 开始！');
+          showToast(readyTip, activeGame.bootTip ? 3600 : 2400);
         };
 
         const loader = document.createElement('script');

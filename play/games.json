@@ -173,7 +173,8 @@
     "gameName": "Super Mario Advance 4",
     "labels": { "b": "加速", "a": "跳跃", "l": "L", "r": "R", "select": "SELECT", "start": "START" },
     "keys": { "0": "j", "8": "k", "10": "u", "11": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
-    "pcTip": "电脑：WASD 移动 · J 加速 · K 跳跃 · U/I L/R · Enter 开始"
+    "pcTip": "电脑：WASD 移动 · J 加速 · K 跳跃 · U/I L/R · Enter 开始",
+    "bootTip": "首次加载会显示数秒白底 GBA 存档初始化画面，请稍候片刻！"
   },
   "gbc-pokemon-puzzle": {
     "title": "GBC 宝可梦拼图挑战",
