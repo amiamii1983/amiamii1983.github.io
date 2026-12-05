@@ -231,12 +231,34 @@
     .game-wrapper {
       min-height: 520px;
     }
+    .fullscreen-btn {
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      white-space: nowrap;
+    }
   }
-  @media screen and (orientation: landscape) and (max-height: 500px) {
+  @media screen and (orientation: landscape) and (max-height: 520px) {
     .game-wrapper {
       padding-bottom: 0 !important;
       height: 85vh !important;
       min-height: 280px !important;
+    }
+    body:has(.game-wrapper) #rightside,
+    body:has(.game-wrapper) #aplayer-fixed,
+    body:has(.game-wrapper) .aplayer.aplayer-fixed {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+  }
+  @media screen and (max-width: 900px) {
+    body.game-in-view #rightside,
+    body.game-in-view #aplayer-fixed,
+    body.game-in-view .aplayer.aplayer-fixed {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+      transition: opacity 0.2s ease !important;
     }
   }
 </style>
@@ -335,6 +357,32 @@
         .catch(err => console.error('APlayer list load failed:', err));
     }
   }, 300);
+})();
+</script>
+<script>
+(function() {
+  var gameObserver = null;
+  function initGameOverlayGuard() {
+    if (gameObserver) { gameObserver.disconnect(); gameObserver = null; }
+    document.body.classList.remove('game-in-view');
+    var targets = document.querySelectorAll('.game-wrapper, .fullscreen-btn');
+    if (!targets.length || typeof IntersectionObserver !== 'function') return;
+    var visibleSet = new Set();
+    gameObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) visibleSet.add(e.target);
+        else visibleSet.delete(e.target);
+      });
+      document.body.classList.toggle('game-in-view', visibleSet.size > 0);
+    }, { threshold: [0, 0.05] });
+    targets.forEach(function(el) { gameObserver.observe(el); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGameOverlayGuard);
+  } else {
+    initGameOverlayGuard();
+  }
+  document.addEventListener('pjax:complete', initGameOverlayGuard);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>(() => {

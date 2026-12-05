@@ -510,22 +510,22 @@
       background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%);
     }
 
-    /* ============ 手机横屏布局（Switch 三栏独立式：画面 100% 完整零遮挡！） ============ */
-    @media screen and (orientation: landscape) and (max-height: 600px) {
+    /* ============ 手机 / 平板横屏布局（Switch 三栏独立式：画面 100% 完整零遮挡！） ============ */
+    @media screen and (orientation: landscape) and (min-aspect-ratio: 6 / 5) {
       body.handheld-mode #app {
         max-width: none;
         width: 100vw;
         height: 100dvh;
-        grid-template-columns: clamp(132px, 21vw, 174px) minmax(0, 1fr) clamp(132px, 21vw, 174px);
+        grid-template-columns: clamp(134px, 21vw, 176px) minmax(0, 1fr) clamp(134px, 21vw, 176px);
         grid-template-rows: auto minmax(0, 1fr);
         grid-template-areas:
           "leftshoulder midbar rightshoulder"
           "leftpad      screen rightpad";
         padding:
           max(4px, env(safe-area-inset-top))
-          max(6px, env(safe-area-inset-right))
+          max(12px, env(safe-area-inset-right))
           max(4px, env(safe-area-inset-bottom))
-          max(6px, env(safe-area-inset-left));
+          max(12px, env(safe-area-inset-left));
         background: #0d1016;
       }
 
@@ -582,6 +582,12 @@
         box-shadow: none;
       }
 
+      body.handheld-mode .game-tip {
+        font-size: 0.72rem;
+        max-width: 96%;
+        line-height: 1.4;
+      }
+
       body.handheld-mode #left-pad-wrap,
       body.handheld-mode #right-pad-wrap {
         padding: 4px;
@@ -607,23 +613,85 @@
       }
 
       body.handheld-mode #ab-zone.mode-4btn {
-        width: 128px;
-        height: 126px;
+        width: 132px;
+        height: 130px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn {
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
       }
 
-      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 42px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 41px; left: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 41px; right: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 42px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 45px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 44px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 44px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 45px; }
+    }
+
+    /* 平板大屏横屏增强（如 iPad Air M4 独立全屏 1180x820） */
+    @media screen and (orientation: landscape) and (min-aspect-ratio: 6 / 5) and (min-height: 601px) {
+      body.handheld-mode #app {
+        grid-template-columns: clamp(180px, 19vw, 224px) minmax(0, 1fr) clamp(180px, 19vw, 224px);
+        padding:
+          max(10px, env(safe-area-inset-top))
+          max(18px, env(safe-area-inset-right))
+          max(10px, env(safe-area-inset-bottom))
+          max(18px, env(safe-area-inset-left));
+      }
+
+      body.handheld-mode .fn-btn {
+        height: 34px;
+        font-size: 0.78rem;
+        max-width: 82px;
+      }
+
+      body.handheld-mode .shoulder-btn {
+        min-width: 96px;
+        height: 34px;
+        font-size: 0.84rem;
+      }
+
+      body.handheld-mode #dpad-zone {
+        width: 158px;
+        height: 158px;
+      }
+
+      body.handheld-mode .dpad-cross {
+        transform: scale(1.06);
+      }
+
+      body.handheld-mode #ab-zone.mode-2btn {
+        width: 158px;
+        height: 136px;
+      }
+
+      body.handheld-mode #ab-zone.mode-2btn .action-btn {
+        width: 66px;
+        height: 66px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn {
+        width: 168px;
+        height: 164px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn .action-btn {
+        width: 54px;
+        height: 54px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
+        font-size: 0.86rem;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 57px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 55px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 55px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 57px; }
     }
 
     /* 竖屏紧凑高度（例如文章内嵌 520px 高 iframe） */
@@ -652,23 +720,23 @@
       }
 
       body.handheld-mode #ab-zone.mode-4btn {
-        width: 134px;
-        height: 132px;
+        width: 138px;
+        height: 136px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn {
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
-        font-size: 0.74rem;
+        font-size: 0.72rem;
       }
 
-      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 44px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 43px; left: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 43px; right: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 44px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 47px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 46px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 46px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 47px; }
     }
 
     /* 轻提示气泡 */
@@ -930,7 +998,7 @@
       }
 
       // ========================
-      // 1. 十字方向键（多点触控 + 滑动切方向）
+      // 1. 十字方向键（多点触控 + 滑动切方向 + 死区与窄斜角防误触）
       // ========================
       const dpadZone = document.getElementById('dpad-zone');
       const dpadEls = {
@@ -941,6 +1009,7 @@
       };
       let dpadTouchId = null;
       let dpadMouseDown = false;
+      let lastTouchTs = 0;
 
       function updateDpadFromPoint(clientX, clientY) {
         const rect = dpadZone.getBoundingClientRect();
@@ -949,15 +1018,17 @@
         const dx = clientX - cx;
         const dy = clientY - cy;
         const dist = Math.hypot(dx, dy);
-        const deadzone = rect.width * 0.12;
+        // 增大中心死区至 18%，避免拇指轻放中心抖动误触发
+        const deadzone = rect.width * 0.18;
 
         const next = { 4: false, 5: false, 6: false, 7: false };
         if (dist > deadzone) {
           const angle = Math.atan2(dy, dx) * (180 / Math.PI);
-          if (angle > -157.5 && angle < -22.5) next[4] = true;
-          if (angle > 22.5 && angle < 157.5) next[5] = true;
-          if (angle > 112.5 || angle < -112.5) next[6] = true;
-          if (angle > -67.5 && angle < 67.5) next[7] = true;
+          // 精准防误触扇区：上下左右各拥有 60° 纯单向区，斜向仅在 ±45°/±135° 附近 30° 触发
+          if (angle > -150 && angle < -30) next[4] = true;
+          if (angle > 30 && angle < 150) next[5] = true;
+          if (angle > 120 || angle < -120) next[6] = true;
+          if (angle > -60 && angle < 60) next[7] = true;
         }
 
         [4, 5, 6, 7].forEach(function (idx) {
@@ -975,8 +1046,13 @@
 
       dpadZone.addEventListener('touchstart', function (e) {
         e.preventDefault();
+        lastTouchTs = Date.now();
         if (dpadTouchId === null && e.changedTouches.length > 0) {
           const t = e.changedTouches[0];
+          const rect = dpadZone.getBoundingClientRect();
+          const dist = Math.hypot(t.clientX - (rect.left + rect.width / 2), t.clientY - (rect.top + rect.height / 2));
+          // 外缘防掌触过滤：落点超出有效外环不触发
+          if (dist > rect.width * 0.72) return;
           dpadTouchId = t.identifier;
           updateDpadFromPoint(t.clientX, t.clientY);
         }
@@ -995,6 +1071,7 @@
 
       function endDpadTouch(e) {
         e.preventDefault();
+        lastTouchTs = Date.now();
         for (let i = 0; i < e.changedTouches.length; i++) {
           if (e.changedTouches[i].identifier === dpadTouchId) {
             dpadTouchId = null;
@@ -1007,6 +1084,7 @@
       dpadZone.addEventListener('touchcancel', endDpadTouch, { passive: false });
 
       dpadZone.addEventListener('mousedown', function (e) {
+        if (Date.now() - lastTouchTs < 500) return;
         dpadMouseDown = true;
         updateDpadFromPoint(e.clientX, e.clientY);
       });
@@ -1021,7 +1099,7 @@
       });
 
       // ========================
-      // 2. 右侧动作键区（统一支持 2键 / 4键 多指与滑按）
+      // 2. 右侧动作键区（圆形精准判定防邻键误连触 + 支持多指并发）
       // ========================
       const abZone = document.getElementById('ab-zone');
       const actionBtns = [
@@ -1035,18 +1113,40 @@
 
       function syncActionButtons() {
         const is4Btn = abZone.classList.contains('mode-4btn');
-        const pad = is4Btn ? 6 : 12;
         const activeState = { 0: false, 1: false, 8: false, 9: false };
 
         abTouches.forEach(function (pt) {
-          actionBtns.forEach(function (b) {
-            if (!is4Btn && (b.idx === 1 || b.idx === 9)) return;
-            const r = b.el.getBoundingClientRect();
-            if (r.width === 0 || r.height === 0) return;
-            if (pt.x >= r.left - pad && pt.x <= r.right + pad && pt.y >= r.top - pad && pt.y <= r.bottom + pad) {
-              activeState[b.idx] = true;
-            }
-          });
+          if (is4Btn) {
+            // 4 键防误触：单根手指仅触发圆形有效区内最近的 1 个键，彻底杜绝邻键误连触
+            let bestBtn = null;
+            let bestDist = Infinity;
+            actionBtns.forEach(function (b) {
+              const r = b.el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) return;
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              const hitRadius = (r.width / 2) * 1.12;
+              const d = Math.hypot(pt.x - cx, pt.y - cy);
+              if (d <= hitRadius && d < bestDist) {
+                bestDist = d;
+                bestBtn = b;
+              }
+            });
+            if (bestBtn) activeState[bestBtn.idx] = true;
+          } else {
+            // 2 键模式：精准圆形热区判定（半径 1.12 倍），消除方形四角重叠误触
+            actionBtns.forEach(function (b) {
+              if (b.idx === 1 || b.idx === 9) return;
+              const r = b.el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) return;
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              const hitRadius = (r.width / 2) * 1.12;
+              if (Math.hypot(pt.x - cx, pt.y - cy) <= hitRadius) {
+                activeState[b.idx] = true;
+              }
+            });
+          }
         });
 
         actionBtns.forEach(function (b) {
@@ -1058,6 +1158,7 @@
 
       abZone.addEventListener('touchstart', function (e) {
         e.preventDefault();
+        lastTouchTs = Date.now();
         for (let i = 0; i < e.changedTouches.length; i++) {
           const t = e.changedTouches[i];
           abTouches.set(t.identifier, { x: t.clientX, y: t.clientY });
@@ -1078,6 +1179,7 @@
 
       function endABTouch(e) {
         e.preventDefault();
+        lastTouchTs = Date.now();
         for (let i = 0; i < e.changedTouches.length; i++) {
           abTouches.delete(e.changedTouches[i].identifier);
         }
@@ -1087,6 +1189,7 @@
       abZone.addEventListener('touchcancel', endABTouch, { passive: false });
 
       abZone.addEventListener('mousedown', function (e) {
+        if (Date.now() - lastTouchTs < 500) return;
         abMouseDown = true;
         abTouches.set('mouse', { x: e.clientX, y: e.clientY });
         syncActionButtons();
@@ -1106,38 +1209,105 @@
       });
 
       // ========================
-      // 3. SELECT / START / L / R 按钮绑定
+      // 3. 选择 / 开始 / 左肩 / 右肩 独立触点追踪与防误触绑定
       // ========================
+      const momentaryResetters = [];
       function bindMomentaryButton(el) {
         const idx = parseInt(el.getAttribute('data-btn'), 10);
-        const press = function (e) {
+        const touchIds = new Set();
+        let mouseDown = false;
+
+        function sync() {
+          const down = touchIds.size > 0 || mouseDown;
+          el.classList.toggle('active', down);
+          setButtonState(idx, down);
+        }
+
+        momentaryResetters.push(function () {
+          touchIds.clear();
+          mouseDown = false;
+          sync();
+        });
+
+        el.addEventListener('touchstart', function (e) {
           e.preventDefault();
-          el.classList.add('active');
-          setButtonState(idx, true);
-        };
-        const release = function (e) {
+          lastTouchTs = Date.now();
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            touchIds.add(e.changedTouches[i].identifier);
+          }
+          sync();
+        }, { passive: false });
+
+        function endTouch(e) {
           e.preventDefault();
-          el.classList.remove('active');
-          setButtonState(idx, false);
-        };
-        el.addEventListener('touchstart', press, { passive: false });
-        el.addEventListener('touchend', release, { passive: false });
-        el.addEventListener('touchcancel', release, { passive: false });
-        el.addEventListener('mousedown', press);
-        el.addEventListener('mouseup', release);
-        el.addEventListener('mouseleave', release);
+          lastTouchTs = Date.now();
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            touchIds.delete(e.changedTouches[i].identifier);
+          }
+          sync();
+        }
+        el.addEventListener('touchend', endTouch, { passive: false });
+        el.addEventListener('touchcancel', endTouch, { passive: false });
+
+        el.addEventListener('mousedown', function (e) {
+          if (Date.now() - lastTouchTs < 500) return;
+          e.preventDefault();
+          mouseDown = true;
+          sync();
+        });
+        el.addEventListener('mouseup', function (e) {
+          if (!mouseDown) return;
+          e.preventDefault();
+          mouseDown = false;
+          sync();
+        });
+        el.addEventListener('mouseleave', function () {
+          if (!mouseDown) return;
+          mouseDown = false;
+          sync();
+        });
       }
 
       document.querySelectorAll('#mid-bar [data-btn], .shoulder-btn[data-btn]').forEach(bindMomentaryButton);
 
-      // 存档 / 读档 / 静音 / 全屏
+      // 失焦/切后台自动释放所有虚拟按键，防止卡键连按
+      function clearAllVirtualInputs() {
+        dpadTouchId = null;
+        dpadMouseDown = false;
+        clearDpad();
+        abMouseDown = false;
+        abTouches.clear();
+        syncActionButtons();
+        momentaryResetters.forEach(function (fn) { fn(); });
+      }
+      window.addEventListener('blur', clearAllVirtualInputs);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) clearAllVirtualInputs();
+      });
+
+      // 存档（防连点节流） / 读档（二次点击确认防误触回档） / 静音 / 全屏
       let memSavedState = null;
+      let lastSaveTs = 0;
+      const btnLoad = document.getElementById('btn-load');
+      let loadConfirmTimer = null;
+      let loadArmed = false;
+
+      function resetLoadConfirm() {
+        loadArmed = false;
+        clearTimeout(loadConfirmTimer);
+        btnLoad.classList.remove('active');
+      }
+
       document.getElementById('btn-save').addEventListener('click', async function () {
+        resetLoadConfirm();
         const emu = window.EJS_emulator;
         if (!emu || !emu.gameManager || typeof emu.gameManager.getState !== 'function') {
           showToast('请先点击开始游戏');
           return;
         }
+        const now = Date.now();
+        if (now - lastSaveTs < 500) return;
+        lastSaveTs = now;
         try {
           const state = emu.gameManager.getState();
           memSavedState = new Uint8Array(state);
@@ -1150,7 +1320,7 @@
         }
       });
 
-      document.getElementById('btn-load').addEventListener('click', async function () {
+      btnLoad.addEventListener('click', async function () {
         const emu = window.EJS_emulator;
         if (!emu || !emu.gameManager || typeof emu.gameManager.loadState !== 'function') {
           showToast('请先点击开始游戏');
@@ -1163,10 +1333,21 @@
             showToast('暂无存档记录');
             return;
           }
+          if (!loadArmed) {
+            loadArmed = true;
+            btnLoad.classList.add('active');
+            buzz(12);
+            showToast('再点一次【读档】确认恢复进度', 2500);
+            clearTimeout(loadConfirmTimer);
+            loadConfirmTimer = setTimeout(resetLoadConfirm, 2500);
+            return;
+          }
+          resetLoadConfirm();
           emu.gameManager.loadState(state instanceof Uint8Array ? state : new Uint8Array(state));
           buzz(18);
           showToast('📂 已读取进度');
         } catch (err) {
+          resetLoadConfirm();
           console.error(err);
           showToast('读档失败，请重试');
         }
