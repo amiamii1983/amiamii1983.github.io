@@ -6,8 +6,20 @@
     "layout": "2btn",
     "rom": "/fc/Excitebike/Excitebike.zip",
     "gameName": "Excitebike",
-    "labels": { "b": "涡轮", "a": "油门", "select": "选择", "start": "开始" },
-    "keys": { "0": "k", "8": "j", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "k",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "j"
+    },
     "pcTip": "电脑：WASD 移动 · J 油门 · K 涡轮 · 回车 开始"
   },
   "antarctic-adventure": {
@@ -17,8 +29,20 @@
     "layout": "2btn",
     "rom": "/fc/Antarctic-Adventure/Antarctic-Adventure.zip",
     "gameName": "Antarctic Adventure",
-    "labels": { "b": "加速", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 加速 · K 跳跃 · 回车 开始"
   },
   "nuts-milk": {
@@ -28,8 +52,20 @@
     "layout": "2btn",
     "rom": "/fc/Nuts%26Milk/Nuts%26Milk.zip",
     "gameName": "Nuts & Milk",
-    "labels": { "b": "动作", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 动作 · K 跳跃 · 回车 开始"
   },
   "battle-city": {
@@ -39,8 +75,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Battle-City/Battle-City.zip",
     "gameName": "Battle City",
-    "labels": { "b": "射击", "a": "射击", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J/K 射击 · V 选择 · 回车 开始"
   },
   "tiny-toon": {
@@ -50,8 +98,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Tiny-Toon-Adventures/Tiny-Toon-Adventures.zip",
     "gameName": "Tiny Toon Adventures",
-    "labels": { "b": "加速", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 加速 · K 跳跃 · 回车 开始"
   },
   "mighty-final-fight": {
@@ -61,8 +121,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Mighty-Final-Fight/Mighty-Final-Fight.zip",
     "gameName": "Mighty Final Fight",
-    "labels": { "b": "攻击", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 攻击 · K 跳跃 · 回车 开始"
   },
   "chip-dale": {
@@ -72,8 +144,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Chip'n-Dale-Rescue-Rangers/Chip'n-Dale-Rescue-Rangers.zip",
     "gameName": "Chip 'n Dale Rescue Rangers",
-    "labels": { "b": "搬/扔", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 搬/扔 · K 跳跃 · 回车 开始"
   },
   "chip-dale-2": {
@@ -83,8 +167,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Chip'n-Dale-Rescue-Rangers2/Chip'n-Dale-Rescue-Rangers2.zip",
     "gameName": "Chip 'n Dale Rescue Rangers 2",
-    "labels": { "b": "搬/扔", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 搬/扔 · K 跳跃 · 回车 开始"
   },
   "balloon-fight": {
@@ -94,8 +190,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Balloon-Fight/Balloon-Fight.zip",
     "gameName": "Balloon Fight",
-    "labels": { "b": "连拍", "a": "拍翅", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 连拍 · K 拍翅 · 回车 开始"
   },
   "lode-runner": {
@@ -105,8 +213,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/lode-runner/lode-runner.zip",
     "gameName": "Lode Runner",
-    "labels": { "b": "左挖", "a": "右挖", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 左挖 · K 右挖 · 回车 开始"
   },
   "crash-boys": {
@@ -116,8 +236,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Crash'n-the-Boys-Street-Challenge/Crash'n-the-Boys-Street-Challenge.zip",
     "gameName": "Crash 'n the Boys Street Challenge",
-    "labels": { "b": "攻击", "a": "动作", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J/K 动作 · 回车 开始"
   },
   "nekketsu-kakutou": {
@@ -127,8 +259,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/nekketsu-kakutou-densetsu/nekketsu-kakutou-densetsu.zip",
     "gameName": "Nekketsu Kakutou Densetsu",
-    "labels": { "b": "踢腿", "a": "出拳", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 踢 · K 拳 · J+K 跳跃 · 回车 开始"
   },
   "mappy": {
@@ -138,8 +282,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/Mappy/Mappy.zip",
     "gameName": "Mappy",
-    "labels": { "b": "开门", "a": "开门", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J/K 开门 · 回车 开始"
   },
   "circus-charlie": {
@@ -149,8 +305,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/fc/circus-charlie/circus-charlie.zip",
     "gameName": "Circus Charlie",
-    "labels": { "b": "跳跃", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J/K 跳跃 · 回车 开始"
   },
   "gba-pinball": {
@@ -160,8 +328,22 @@
     "layout": "gba",
     "rom": "https://rom.831014.xyz/gba/pokmon-pinball-ruby-sapphire/pokmon-pinball-ruby-sapphire.zip",
     "gameName": "Pokemon Pinball Ruby & Sapphire",
-    "labels": { "b": "摇晃", "a": "发球", "l": "左挡板", "r": "右挡板", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "10": "u", "11": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "10": "u",
+      "11": "i"
+    },
     "pcTip": "电脑：U/I 左右挡板 · K 发球 · J 摇晃 · 回车 开始"
   },
   "gba-mario-4": {
@@ -171,8 +353,22 @@
     "layout": "gba",
     "rom": "https://rom.831014.xyz/gba/Super-Mario-Advance4-Super-Mario-Bros.3/Super-Mario-Advance4-Super-Mario-Bros.3.zip",
     "gameName": "Super Mario Advance 4",
-    "labels": { "b": "加速", "a": "跳跃", "l": "左肩", "r": "右肩", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "10": "u", "11": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "10": "u",
+      "11": "i"
+    },
     "pcTip": "电脑：WASD 移动 · J 加速 · K 跳跃 · U/I 左右肩 · 回车 开始",
     "bootTip": "首次加载会显示数秒白底 GBA 存档初始化画面，请稍候片刻！"
   },
@@ -183,8 +379,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/gbc/Pokemon-Puzzle-Challenge/Pokemon-Puzzle-Challenge.zip",
     "gameName": "Pokemon Puzzle Challenge",
-    "labels": { "b": "升起", "a": "交换", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · K 交换 · J 升起 · 回车 开始"
   },
   "gbc-mario-land-2": {
@@ -194,8 +402,20 @@
     "layout": "2btn",
     "rom": "/gbc/Super-Mario-Land2-6-Golden-Coins-DX/Super-Mario-Land2-6-Golden-Coins-DX.zip",
     "gameName": "Super Mario Land 2 DX",
-    "labels": { "b": "加速", "a": "跳跃", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J 加速 · K 跳跃 · 回车 开始"
   },
   "gb-tetris": {
@@ -205,8 +425,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/gb/Tetris/Tetris.zip",
     "gameName": "Tetris",
-    "labels": { "b": "逆转", "a": "顺转", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · J/K 旋转 · 回车 开始"
   },
   "pce-bomberman-94": {
@@ -216,8 +448,20 @@
     "layout": "2btn",
     "rom": "https://rom.831014.xyz/pce/Bomberman/Bomberman-94.zip",
     "gameName": "Bomberman 94",
-    "labels": { "b": "引爆", "a": "放弹", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：WASD 移动 · K 放炸弹 · J 引爆 · 回车 开始"
   },
   "sfc-twinbee": {
@@ -227,8 +471,24 @@
     "layout": "snes",
     "rom": "https://rom.831014.xyz/sfc/PopnTwinBee/Popn-TwinBee.zip",
     "gameName": "Pop'n TwinBee",
-    "labels": { "b": "射击", "a": "炸弹", "y": "蓄力", "x": "特殊", "l": "左肩", "r": "右肩", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "u", "9": "i", "10": "q", "11": "e", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "u",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i",
+      "10": "q",
+      "11": "e"
+    },
     "pcTip": "电脑：WASD 移动 · J/K/U/I 动作 · 回车 开始"
   },
   "sfc-puyo-2": {
@@ -238,8 +498,24 @@
     "layout": "snes",
     "rom": "https://rom.831014.xyz/sfc/Super-Puyo-Puyo-2-Remix/Super-Puyo-Puyo-2-Remix.zip",
     "gameName": "Super Puyo Puyo 2 Remix",
-    "labels": { "b": "左旋", "a": "右旋", "y": "左旋", "x": "右旋", "l": "左肩", "r": "右肩", "select": "选择", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "u", "9": "i", "10": "q", "11": "e", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "选择",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "u",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i",
+      "10": "q",
+      "11": "e"
+    },
     "pcTip": "电脑：WASD 移动 · J/K 旋转气泡 · 回车 开始"
   },
   "arcade-shocktro": {
@@ -250,8 +526,22 @@
     "rom": "https://rom.831014.xyz/arcade/shocktro/shocktro.zip",
     "bios": "neogeo.zip",
     "gameName": "Shock Troopers",
-    "labels": { "b": "射击", "a": "闪避", "y": "投弹", "x": "换人", "select": "投币", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "l", "9": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "投币",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "l",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i"
+    },
     "pcTip": "电脑：V 投币 · 回车 开始 · WASD 移动 · J 射击 · K 闪避 · L 投弹"
   },
   "arcade-shocktr2": {
@@ -262,8 +552,22 @@
     "rom": "https://rom.831014.xyz/arcade/shocktr2/shocktr2.zip",
     "bios": "neogeo.zip",
     "gameName": "Shock Troopers 2nd Squad",
-    "labels": { "b": "射击", "a": "跳跃", "y": "投弹", "x": "特殊", "select": "投币", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "l", "9": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "投币",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "l",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i"
+    },
     "pcTip": "电脑：V 投币 · 回车 开始 · WASD 移动 · J/K/L 动作"
   },
   "arcade-twinspri": {
@@ -274,8 +578,22 @@
     "rom": "https://rom.831014.xyz/arcade/twinspri/twinspri.zip",
     "bios": "neogeo.zip",
     "gameName": "Twinkle Star Sprites",
-    "labels": { "b": "射击", "a": "炸弹", "y": "蓄力", "x": "备用", "select": "投币", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "l", "9": "i", "2": "v", "3": "enter", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "投币",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "l",
+      "2": "v",
+      "3": "enter",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i"
+    },
     "pcTip": "电脑：V 投币 · 回车 开始 · WASD 移动 · J 射击 · K 炸弹"
   },
   "arcade-pbobble": {
@@ -285,8 +603,20 @@
     "layout": "arcade2",
     "rom": "https://rom.831014.xyz/arcade/PUZZLE-BOBBLE/pbobble.zip",
     "gameName": "Puzzle Bobble",
-    "labels": { "b": "发射", "a": "发射", "select": "投币", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "2": "5", "3": "1", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "投币",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "2": "5",
+      "3": "1",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k"
+    },
     "pcTip": "电脑：5 投币 · 1 开始 · WASD 瞄准 · J/K 发射泡泡"
   },
   "arcade-spf2t": {
@@ -296,8 +626,22 @@
     "layout": "arcade2",
     "rom": "https://rom.831014.xyz/arcade/SUPER-PUZZLE%20FIGHTER-II-TURBO/spf2t.zip",
     "gameName": "Super Puzzle Fighter II Turbo",
-    "labels": { "b": "左旋", "a": "右旋", "select": "投币", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "u", "9": "i", "2": "5", "3": "1", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "投币",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "u",
+      "2": "5",
+      "3": "1",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i"
+    },
     "pcTip": "电脑：5 投币 · 1 开始 · WASD 移动 · J/K 旋转方块"
   },
   "arcade-sgemf": {
@@ -307,8 +651,22 @@
     "layout": "arcade4",
     "rom": "https://rom.831014.xyz/arcade/SUPER-GEM%20-FIGHTER-%20MINIMIX/sgemf.zip",
     "gameName": "Super Gem Fighter Mini Mix",
-    "labels": { "b": "拳", "a": "脚", "y": "特技", "x": "挑衅", "select": "投币", "start": "开始" },
-    "keys": { "0": "j", "8": "k", "1": "u", "9": "i", "2": "5", "3": "1", "4": "w", "5": "s", "6": "a", "7": "d" },
+    "labels": {
+      "select": "投币",
+      "start": "开始"
+    },
+    "keys": {
+      "0": "j",
+      "1": "u",
+      "2": "5",
+      "3": "1",
+      "4": "w",
+      "5": "s",
+      "6": "a",
+      "7": "d",
+      "8": "k",
+      "9": "i"
+    },
     "pcTip": "电脑：5 投币 · 1 开始 · WASD 移动 · J 拳 · K 脚 · U 特技"
   }
 }

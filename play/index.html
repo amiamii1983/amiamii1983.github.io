@@ -255,6 +255,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
+      gap: 6px;
       padding: 2px 14px 0;
     }
 
@@ -263,6 +264,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      gap: 6px;
       padding: 2px 14px 0;
     }
 
@@ -316,21 +318,36 @@
       transform: scale(0.95);
     }
 
-    /* L / R 肩键 */
+    /* L1 / L2 / R1 / R2 肩键 */
     .shoulder-btn {
-      min-width: 82px;
+      min-width: 78px;
       height: 30px;
       padding: 0 14px;
       border-radius: 10px 10px 4px 4px;
       border: 1px solid #596580;
       background: linear-gradient(180deg, #3a4358 0%, #272e3d 100%);
       color: #f8fafc;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
       touch-action: none;
+    }
+
+    .shoulder-secondary {
+      display: none;
+    }
+
+    body.handheld-mode.has-l2r2 .shoulder-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.handheld-mode.has-l2r2 .shoulder-btn {
+      min-width: 56px;
+      padding: 0 10px;
     }
 
     .shoulder-btn.active {
@@ -467,42 +484,42 @@
       background: linear-gradient(145deg, #ef4444 0%, #dc2626 100%);
     }
 
-    /* 4 键菱形模式（SFC 超任 / 街机 4 键） */
+    /* 统一 4 键对称菱形模式（上 Y / 下 A，左 X / 右 B） */
     #ab-zone.mode-4btn {
-      width: 150px;
-      height: 146px;
+      width: 152px;
+      height: 152px;
     }
 
     #ab-zone.mode-4btn .action-btn {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
     }
 
     #ab-zone.mode-4btn .action-btn .key-letter {
-      font-size: 0.8rem;
+      font-size: 1.15rem;
     }
 
     #ab-zone.mode-4btn #btn-x {
       top: 2px;
-      left: 49px;
+      left: 52px;
       background: linear-gradient(145deg, #3b82f6 0%, #2563eb 100%);
     }
 
     #ab-zone.mode-4btn #btn-y {
-      top: 47px;
+      top: 52px;
       left: 2px;
       background: linear-gradient(145deg, #10b981 0%, #059669 100%);
     }
 
     #ab-zone.mode-4btn #btn-a {
-      top: 47px;
+      top: 52px;
       right: 2px;
       background: linear-gradient(145deg, #ef4444 0%, #dc2626 100%);
     }
 
     #ab-zone.mode-4btn #btn-b {
       bottom: 2px;
-      left: 49px;
+      left: 52px;
       background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%);
     }
 
@@ -512,7 +529,7 @@
         max-width: none;
         width: 100vw;
         height: 100dvh;
-        grid-template-columns: clamp(144px, 21.5vw, 178px) minmax(0, 1fr) clamp(140px, 21vw, 176px);
+        grid-template-columns: clamp(144px, 21.5vw, 178px) minmax(0, 1fr) clamp(144px, 21.5vw, 178px);
         grid-template-rows: auto minmax(0, 1fr);
         grid-template-areas:
           "leftshoulder midbar rightshoulder"
@@ -623,29 +640,29 @@
       }
 
       body.handheld-mode #ab-zone.mode-4btn {
-        width: 132px;
-        height: 130px;
+        width: 140px;
+        height: 140px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
-        font-size: 0.7rem;
+        font-size: 1.05rem;
       }
 
-      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 45px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 44px; left: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 44px; right: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 45px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 48px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 48px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 48px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 48px; }
     }
 
     /* 平板大屏横屏增强（如 iPad Air M4 独立全屏 1180x820） */
     @media screen and (orientation: landscape) and (min-aspect-ratio: 6 / 5) and (min-height: 601px) {
       body.handheld-mode #app {
-        grid-template-columns: clamp(192px, 19vw, 232px) minmax(0, 1fr) clamp(184px, 19vw, 224px);
+        grid-template-columns: clamp(192px, 19vw, 232px) minmax(0, 1fr) clamp(192px, 19vw, 232px);
         padding:
           max(10px, env(safe-area-inset-top))
           max(18px, env(safe-area-inset-right))
@@ -660,9 +677,13 @@
       }
 
       body.handheld-mode .shoulder-btn {
-        min-width: 96px;
+        min-width: 92px;
         height: 34px;
-        font-size: 0.84rem;
+        font-size: 0.88rem;
+      }
+
+      body.handheld-mode.has-l2r2 .shoulder-btn {
+        min-width: 68px;
       }
 
       body.handheld-mode #dpad-zone {
@@ -688,34 +709,24 @@
       body.handheld-mode .dpad-left { left: 0; top: 58px; }
       body.handheld-mode .dpad-right { right: 0; top: 58px; }
 
-      body.handheld-mode #ab-zone.mode-2btn {
-        width: 158px;
-        height: 136px;
-      }
-
-      body.handheld-mode #ab-zone.mode-2btn .action-btn {
-        width: 66px;
-        height: 66px;
-      }
-
       body.handheld-mode #ab-zone.mode-4btn {
-        width: 168px;
-        height: 164px;
+        width: 176px;
+        height: 176px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn {
-        width: 54px;
-        height: 54px;
+        width: 56px;
+        height: 56px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
-        font-size: 0.86rem;
+        font-size: 1.28rem;
       }
 
-      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 57px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 55px; left: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 55px; right: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 57px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 60px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 60px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 60px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 60px; }
     }
 
     /* 竖屏紧凑高度（例如文章内嵌 520px 高 iframe） */
@@ -766,8 +777,8 @@
       }
 
       body.handheld-mode #ab-zone.mode-4btn {
-        width: 138px;
-        height: 136px;
+        width: 140px;
+        height: 140px;
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn {
@@ -776,13 +787,13 @@
       }
 
       body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
-        font-size: 0.72rem;
+        font-size: 1.05rem;
       }
 
-      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 47px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 46px; left: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 46px; right: 2px; }
-      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 47px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 48px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 48px; left: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 48px; right: 2px; }
+      body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 48px; }
     }
 
     /* 轻提示气泡 */
@@ -839,11 +850,13 @@
     </div>
 
     <div id="btn-l-wrap">
-      <button class="shoulder-btn" type="button" id="btn-l" data-btn="10">左肩</button>
+      <button class="shoulder-btn" type="button" id="btn-l" data-btn="10">L1</button>
+      <button class="shoulder-btn shoulder-secondary" type="button" id="btn-l2" data-btn="12">L2</button>
     </div>
 
     <div id="btn-r-wrap">
-      <button class="shoulder-btn" type="button" id="btn-r" data-btn="11">右肩</button>
+      <button class="shoulder-btn shoulder-secondary" type="button" id="btn-r2" data-btn="13">R2</button>
+      <button class="shoulder-btn" type="button" id="btn-r" data-btn="11">R1</button>
     </div>
 
     <div id="left-pad-wrap">
@@ -859,21 +872,21 @@
     </div>
 
     <div id="right-pad-wrap">
-      <div id="ab-zone" class="mode-2btn" aria-label="动作按键">
+      <div id="ab-zone" class="mode-4btn" aria-label="动作按键">
         <div class="action-btn" id="btn-x" data-btn="9">
-          <span class="key-letter" id="lbl-x-main">特殊</span>
+          <span class="key-letter" id="lbl-x-main">Y</span>
           <span class="key-sub" id="lbl-x-sub"></span>
         </div>
         <div class="action-btn" id="btn-y" data-btn="1">
-          <span class="key-letter" id="lbl-y-main">蓄力</span>
+          <span class="key-letter" id="lbl-y-main">X</span>
           <span class="key-sub" id="lbl-y-sub"></span>
         </div>
         <div class="action-btn" id="btn-b" data-btn="0">
-          <span class="key-letter" id="lbl-b-main">动作</span>
+          <span class="key-letter" id="lbl-b-main">A</span>
           <span class="key-sub" id="lbl-b-sub"></span>
         </div>
         <div class="action-btn" id="btn-a" data-btn="8">
-          <span class="key-letter" id="lbl-a-main">跳跃</span>
+          <span class="key-letter" id="lbl-a-main">B</span>
           <span class="key-sub" id="lbl-a-sub"></span>
         </div>
       </div>
@@ -1447,7 +1460,9 @@
         const gpMap = {
           0: 'BUTTON_2', 1: 'BUTTON_4', 2: 'SELECT', 3: 'START',
           4: 'DPAD_UP', 5: 'DPAD_DOWN', 6: 'DPAD_LEFT', 7: 'DPAD_RIGHT',
-          8: 'BUTTON_1', 9: 'BUTTON_3', 10: 'LEFT_TOP_SHOULDER', 11: 'RIGHT_TOP_SHOULDER'
+          8: 'BUTTON_1', 9: 'BUTTON_3',
+          10: 'LEFT_TOP_SHOULDER', 11: 'RIGHT_TOP_SHOULDER',
+          12: 'LEFT_BOTTOM_SHOULDER', 13: 'RIGHT_BOTTOM_SHOULDER'
         };
         const keys = customKeys || { 0: 'j', 8: 'k', 1: 'u', 9: 'i', 10: 'q', 11: 'e', 2: 'v', 3: 'enter', 4: 'w', 5: 's', 6: 'a', 7: 'd' };
         Object.keys(keys).forEach(function (k) {
@@ -1483,23 +1498,23 @@
         document.getElementById('btn-select').textContent = labels.select || '选择';
         document.getElementById('btn-start').textContent = labels.start || '开始';
 
-        // 切换左肩 / 右肩键显示
-        const hasShoulders = cfg.layout === 'gba' || cfg.layout === 'snes';
+        // 切换 L1/R1 及 L2/R2 肩键显示
+        const hasL2R2 = cfg.shoulders === 4 || cfg.layout === 'psx' || cfg.layout === 'arcade6';
+        const hasShoulders = hasL2R2 || cfg.shoulders === 2 || cfg.layout === 'gba' || cfg.layout === 'snes';
         document.body.classList.toggle('has-shoulders', hasShoulders);
-        if (hasShoulders) {
-          document.getElementById('btn-l').textContent = labels.l || '左肩';
-          document.getElementById('btn-r').textContent = labels.r || '右肩';
-        }
+        document.body.classList.toggle('has-l2r2', hasL2R2);
+        document.getElementById('btn-l').textContent = 'L1';
+        document.getElementById('btn-r').textContent = 'R1';
+        document.getElementById('btn-l2').textContent = 'L2';
+        document.getElementById('btn-r2').textContent = 'R2';
 
-        // 切换 2键 / 4键 布局，全部统一纯中文功能名称
-        const is4Btn = cfg.layout === 'snes' || cfg.layout === 'arcade4';
-        abZone.classList.toggle('mode-4btn', is4Btn);
-        abZone.classList.toggle('mode-2btn', !is4Btn);
-
-        setBtnLabel('lbl-b-main', 'lbl-b-sub', '动作', labels.b);
-        setBtnLabel('lbl-a-main', 'lbl-a-sub', '跳跃', labels.a);
-        setBtnLabel('lbl-y-main', 'lbl-y-sub', '蓄力', labels.y);
-        setBtnLabel('lbl-x-main', 'lbl-x-sub', '特殊', labels.x);
+        // 全部游戏统一标准 4 键菱形对称排布：上 Y / 下 A，左 X / 右 B
+        abZone.classList.add('mode-4btn');
+        abZone.classList.remove('mode-2btn');
+        setBtnLabel('lbl-x-main', 'lbl-x-sub', 'Y', 'Y');
+        setBtnLabel('lbl-y-main', 'lbl-y-sub', 'X', 'X');
+        setBtnLabel('lbl-a-main', 'lbl-a-sub', 'B', 'B');
+        setBtnLabel('lbl-b-main', 'lbl-b-sub', 'A', 'A');
 
         startBtn.disabled = false;
       }
