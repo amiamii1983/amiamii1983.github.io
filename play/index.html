@@ -430,9 +430,10 @@
     }
 
     .action-btn .key-letter {
-      font-size: 1.12rem;
+      font-size: 0.94rem;
       font-weight: 800;
-      line-height: 1;
+      line-height: 1.1;
+      white-space: nowrap;
     }
 
     .action-btn .key-sub {
@@ -440,6 +441,10 @@
       opacity: 0.92;
       margin-top: 2px;
       white-space: nowrap;
+    }
+
+    .action-btn .key-sub:empty {
+      display: none;
     }
 
     .action-btn.active {
@@ -478,7 +483,7 @@
     }
 
     #ab-zone.mode-4btn .action-btn .key-letter {
-      font-size: 0.96rem;
+      font-size: 0.8rem;
     }
 
     #ab-zone.mode-4btn #btn-x {
@@ -611,6 +616,10 @@
         height: 44px;
       }
 
+      body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
+        font-size: 0.72rem;
+      }
+
       body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 42px; }
       body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 41px; left: 2px; }
       body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 41px; right: 2px; }
@@ -650,6 +659,10 @@
       body.handheld-mode #ab-zone.mode-4btn .action-btn {
         width: 46px;
         height: 46px;
+      }
+
+      body.handheld-mode #ab-zone.mode-4btn .action-btn .key-letter {
+        font-size: 0.74rem;
       }
 
       body.handheld-mode #ab-zone.mode-4btn #btn-x { top: 2px; left: 44px; }
@@ -703,8 +716,8 @@
     </div>
 
     <div id="mid-bar">
-      <button class="fn-btn primary" type="button" id="btn-select" data-btn="2">SELECT</button>
-      <button class="fn-btn primary" type="button" id="btn-start" data-btn="3">START</button>
+      <button class="fn-btn primary" type="button" id="btn-select" data-btn="2">选择</button>
+      <button class="fn-btn primary" type="button" id="btn-start" data-btn="3">开始</button>
       <button class="fn-btn" type="button" id="btn-save">存档</button>
       <button class="fn-btn" type="button" id="btn-load">读档</button>
       <button class="fn-btn" type="button" id="btn-mute">🔊</button>
@@ -712,11 +725,11 @@
     </div>
 
     <div id="btn-l-wrap">
-      <button class="shoulder-btn" type="button" id="btn-l" data-btn="10">L</button>
+      <button class="shoulder-btn" type="button" id="btn-l" data-btn="10">左肩</button>
     </div>
 
     <div id="btn-r-wrap">
-      <button class="shoulder-btn" type="button" id="btn-r" data-btn="11">R</button>
+      <button class="shoulder-btn" type="button" id="btn-r" data-btn="11">右肩</button>
     </div>
 
     <div id="left-pad-wrap">
@@ -734,19 +747,19 @@
     <div id="right-pad-wrap">
       <div id="ab-zone" class="mode-2btn" aria-label="动作按键">
         <div class="action-btn" id="btn-x" data-btn="9">
-          <span class="key-letter" id="lbl-x-main">X</span>
+          <span class="key-letter" id="lbl-x-main">特殊</span>
           <span class="key-sub" id="lbl-x-sub"></span>
         </div>
         <div class="action-btn" id="btn-y" data-btn="1">
-          <span class="key-letter" id="lbl-y-main">Y</span>
+          <span class="key-letter" id="lbl-y-main">蓄力</span>
           <span class="key-sub" id="lbl-y-sub"></span>
         </div>
         <div class="action-btn" id="btn-b" data-btn="0">
-          <span class="key-letter" id="lbl-b-main">B</span>
+          <span class="key-letter" id="lbl-b-main">动作</span>
           <span class="key-sub" id="lbl-b-sub"></span>
         </div>
         <div class="action-btn" id="btn-a" data-btn="8">
-          <span class="key-letter" id="lbl-a-main">A</span>
+          <span class="key-letter" id="lbl-a-main">跳跃</span>
           <span class="key-sub" id="lbl-a-sub"></span>
         </div>
       </div>
@@ -1217,23 +1230,12 @@
         return all;
       }
 
-      function setBtnLabel(mainId, subId, defaultLetter, labelText) {
+      function setBtnLabel(mainId, subId, defaultLabel, labelText) {
         const mainEl = document.getElementById(mainId);
         const subEl = document.getElementById(subId);
         const trimmed = (labelText || '').trim();
-        if (!trimmed || trimmed.toUpperCase() === defaultLetter.toUpperCase()) {
-          mainEl.textContent = defaultLetter;
-          subEl.textContent = '';
-          return;
-        }
-        const parts = trimmed.split(/\s+/);
-        if (parts.length >= 2 && /^[A-Z0-9I]+$/i.test(parts[0])) {
-          mainEl.textContent = parts[0];
-          subEl.textContent = parts.slice(1).join(' ');
-        } else {
-          mainEl.textContent = defaultLetter;
-          subEl.textContent = trimmed;
-        }
+        mainEl.textContent = trimmed || defaultLabel;
+        subEl.textContent = '';
       }
 
       let activeGame = null;
@@ -1251,33 +1253,26 @@
           '手机使用掌机虚拟键（支持竖屏/横屏无遮挡与多点触控）<br>' + (cfg.pcTip || '');
 
         const labels = cfg.labels || {};
-        document.getElementById('btn-select').textContent = labels.select || 'SELECT';
-        document.getElementById('btn-start').textContent = labels.start || 'START';
+        document.getElementById('btn-select').textContent = labels.select || '选择';
+        document.getElementById('btn-start').textContent = labels.start || '开始';
 
-        // 切换 L/R 肩键显示
+        // 切换左肩 / 右肩键显示
         const hasShoulders = cfg.layout === 'gba' || cfg.layout === 'snes';
         document.body.classList.toggle('has-shoulders', hasShoulders);
         if (hasShoulders) {
-          document.getElementById('btn-l').textContent = labels.l || 'L';
-          document.getElementById('btn-r').textContent = labels.r || 'R';
+          document.getElementById('btn-l').textContent = labels.l || '左肩';
+          document.getElementById('btn-r').textContent = labels.r || '右肩';
         }
 
-        // 切换 2键 / 4键 布局
+        // 切换 2键 / 4键 布局，全部统一纯中文功能名称
         const is4Btn = cfg.layout === 'snes' || cfg.layout === 'arcade4';
         abZone.classList.toggle('mode-4btn', is4Btn);
         abZone.classList.toggle('mode-2btn', !is4Btn);
 
-        if (cfg.layout === 'arcade4') {
-          setBtnLabel('lbl-b-main', 'lbl-b-sub', 'A', labels.b);
-          setBtnLabel('lbl-a-main', 'lbl-a-sub', 'B', labels.a);
-          setBtnLabel('lbl-y-main', 'lbl-y-sub', 'C', labels.y);
-          setBtnLabel('lbl-x-main', 'lbl-x-sub', 'D', labels.x);
-        } else {
-          setBtnLabel('lbl-b-main', 'lbl-b-sub', 'B', labels.b);
-          setBtnLabel('lbl-a-main', 'lbl-a-sub', 'A', labels.a);
-          setBtnLabel('lbl-y-main', 'lbl-y-sub', 'Y', labels.y);
-          setBtnLabel('lbl-x-main', 'lbl-x-sub', 'X', labels.x);
-        }
+        setBtnLabel('lbl-b-main', 'lbl-b-sub', '动作', labels.b);
+        setBtnLabel('lbl-a-main', 'lbl-a-sub', '跳跃', labels.a);
+        setBtnLabel('lbl-y-main', 'lbl-y-sub', '蓄力', labels.y);
+        setBtnLabel('lbl-x-main', 'lbl-x-sub', '特殊', labels.x);
 
         startBtn.disabled = false;
       }
@@ -1332,7 +1327,7 @@
           setTimeout(dispatchSafeResize, 1200);
           const readyTip = activeGame.bootTip || (activeGame.core === 'fbneo'
             ? '游戏已就绪，先点【投币】再点【开始】！'
-            : '游戏已就绪，按 START 开始！');
+            : '游戏已就绪，按【开始】键进入游戏！');
           showToast(readyTip, activeGame.bootTip ? 3600 : 2400);
         };
 
