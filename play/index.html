@@ -27,13 +27,21 @@
       user-select: none;
     }
 
-    html,
-    body {
+    html {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       height: 100dvh;
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
       overflow: hidden;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: var(--text);
@@ -526,10 +534,11 @@
     /* ============ 手机 / 平板横屏布局（Switch 三栏独立式：画面 100% 完整零遮挡！） ============ */
     @media screen and (orientation: landscape) and (min-aspect-ratio: 6 / 5) {
       body.handheld-mode #app {
-        max-width: none;
-        width: 100vw;
-        height: 100dvh;
-        grid-template-columns: clamp(144px, 21.5vw, 178px) minmax(0, 1fr) clamp(144px, 21.5vw, 178px);
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        grid-template-columns: clamp(148px, 21.5%, 178px) minmax(0, 1fr) clamp(148px, 21.5%, 178px);
         grid-template-rows: auto minmax(0, 1fr);
         grid-template-areas:
           "leftshoulder midbar rightshoulder"
@@ -554,6 +563,7 @@
       }
 
       body.handheld-mode #mid-bar {
+        min-width: 0;
         padding: 2px 4px 4px;
         gap: 5px;
       }
@@ -603,6 +613,7 @@
 
       body.handheld-mode #left-pad-wrap,
       body.handheld-mode #right-pad-wrap {
+        min-width: 0;
         padding: 4px;
       }
 
@@ -662,7 +673,7 @@
     /* 平板大屏横屏增强（如 iPad Air M4 独立全屏 1180x820） */
     @media screen and (orientation: landscape) and (min-aspect-ratio: 6 / 5) and (min-height: 601px) {
       body.handheld-mode #app {
-        grid-template-columns: clamp(192px, 19vw, 232px) minmax(0, 1fr) clamp(192px, 19vw, 232px);
+        grid-template-columns: clamp(192px, 19%, 232px) minmax(0, 1fr) clamp(192px, 19%, 232px);
         padding:
           max(10px, env(safe-area-inset-top))
           max(18px, env(safe-area-inset-right))
@@ -727,6 +738,24 @@
       body.handheld-mode #ab-zone.mode-4btn #btn-y { top: 60px; left: 2px; }
       body.handheld-mode #ab-zone.mode-4btn #btn-a { top: 60px; right: 2px; }
       body.handheld-mode #ab-zone.mode-4btn #btn-b { bottom: 2px; left: 60px; }
+    }
+
+    /* 平板竖屏大框增强（如 iPad Air M4 竖屏内嵌与全屏） */
+    @media screen and (orientation: portrait) and (min-width: 600px) {
+      body.handheld-mode #app {
+        max-width: 680px;
+      }
+
+      body.handheld-mode #screen-box {
+        max-width: 640px;
+        max-height: 58vh;
+      }
+
+      body.handheld-mode .fn-btn {
+        max-width: 88px;
+        height: 34px;
+        font-size: 0.78rem;
+      }
     }
 
     /* 竖屏紧凑高度（例如文章内嵌 520px 高 iframe） */
