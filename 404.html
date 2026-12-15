@@ -173,10 +173,32 @@
     white-space: nowrap;
   }
 
-  /* 统一在线游戏播放器容器与全屏按钮样式 */
-  #post {
+  /* 统一在线游戏播放器容器与全屏按钮样式（含 iPad Safari 横竖屏往返防溢出加固） */
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  #body-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  .layout,
+  #post,
+  #page,
+  #archive,
+  #tag,
+  #category,
+  #article-container,
+  #aside-content {
     min-width: 0;
     max-width: 100%;
+  }
+  .layout > div:first-child {
+    transition: box-shadow 0.3s, background 0.3s !important;
   }
   .game-wrapper {
     position: relative;
@@ -357,6 +379,46 @@
       try { window.wenAPlayer.pause(); } catch (err) {}
     }
   });
+
+  // 修复 iPadOS / iOS Safari 横屏切回竖屏时横向偏移残留及内嵌 iframe 尺寸重算滞后
+  function recoverViewportAfterRotate() {
+    if (window.scrollX !== 0) {
+      window.scrollTo(0, window.scrollY);
+    }
+    var frames = document.querySelectorAll('.game-wrapper iframe, .game-iframe');
+    for (var i = 0; i < frames.length; i++) {
+      var fr = frames[i];
+      void fr.offsetWidth;
+      if (fr.contentWindow) {
+        try {
+          fr.contentWindow.postMessage({ type: 'wen-host-orientation-change' }, '*');
+        } catch (err) {}
+      }
+    }
+  }
+  var lastHostPortrait = window.innerWidth <= window.innerHeight;
+  function scheduleHostRotateRecovery() {
+    recoverViewportAfterRotate();
+    setTimeout(recoverViewportAfterRotate, 120);
+    setTimeout(recoverViewportAfterRotate, 320);
+    setTimeout(recoverViewportAfterRotate, 600);
+  }
+  window.addEventListener('orientationchange', scheduleHostRotateRecovery);
+  if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === 'function') {
+    window.screen.orientation.addEventListener('change', scheduleHostRotateRecovery);
+  }
+  window.addEventListener('resize', function() {
+    var nowPortrait = window.innerWidth <= window.innerHeight;
+    if (nowPortrait !== lastHostPortrait) {
+      lastHostPortrait = nowPortrait;
+      scheduleHostRotateRecovery();
+    }
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function() {
+      if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
+    });
+  }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>(() => {
