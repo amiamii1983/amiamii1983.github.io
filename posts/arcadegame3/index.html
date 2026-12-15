@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>街机 泡泡龙 | 文之物语</title><meta name="author" content="amiamii"><meta name="copyright" content="amiamii"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="街机 益智消除游戏，免下载在线畅玩，支持电脑键盘与手机横竖屏虚拟手柄及即时存档。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="街机 泡泡龙">
-<meta property="og:url" content="https://831014.xyz/posts/arcadegame3/index.html">
+<meta property="og:url" content="https://831014.xyz/posts/arcadegame3/">
 <meta property="og:site_name" content="文之物语">
 <meta property="og:description" content="街机 益智消除游戏，免下载在线畅玩，支持电脑键盘与手机横竖屏虚拟手柄及即时存档。">
 <meta property="og:locale" content="zh_CN">
@@ -29,7 +29,7 @@
       "url": "https://831014.xyz"
     }
   ]
-}</script><link rel="shortcut icon" href="https://rom.831014.xyz/img/favicon.ico"><link rel="canonical" href="https://831014.xyz/posts/arcadegame3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+}</script><link rel="shortcut icon" href="https://rom.831014.xyz/img/favicon.ico"><link rel="canonical" href="https://831014.xyz/posts/arcadegame3/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
     (() => {
       
     const saveToLocal = {
@@ -179,6 +179,13 @@
   /* 隐藏 APlayer 默认的 1-based 索引，以使用歌单名自带的 01-09 补零编号 */
   .aplayer-list ol li .aplayer-list-index {
     display: none !important;
+  }
+
+  /* 增强顶部导航栏白字在浅色头图背景上的清晰度 */
+  #page-header:not(.nav-fixed) #nav a,
+  #page-header:not(.nav-fixed) #nav span.site-page,
+  #page-header:not(.nav-fixed) #nav #site-name {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78), 0 0 10px rgba(0, 0, 0, 0.45);
   }
 
   /* 修复手机端操作说明表头折行 */
@@ -354,7 +361,7 @@
       fetch('/aplayer_music.json')
         .then(res => res.json())
         .then(data => {
-          new APlayer({
+          window.wenAPlayer = window.ap = new APlayer({
             container: document.getElementById('aplayer-fixed'),
             fixed: true,
             autoplay: false,
@@ -364,7 +371,7 @@
             preload: 'none',
             volume: 0.7,
             mutex: true,
-            listFolded: false,
+            listFolded: true,
             lrcType: 0,
             audio: data
           });
@@ -398,6 +405,29 @@
     initGameOverlayGuard();
   }
   document.addEventListener('pjax:complete', initGameOverlayGuard);
+
+  // 手机端侧边菜单点击链接或 PJAX 跳转时自动收起抽屉
+  function closeMobileDrawerIfOpen() {
+    var drawer = document.getElementById('sidebar-menus');
+    var mask = document.getElementById('menu-mask');
+    if (drawer && drawer.classList.contains('open') && mask) {
+      mask.click();
+    }
+  }
+  document.addEventListener('pjax:send', closeMobileDrawerIfOpen);
+  document.addEventListener('click', function(e) {
+    var link = e.target && e.target.closest && e.target.closest('#sidebar-menus a[href]');
+    if (link && link.getAttribute('href') && link.getAttribute('href') !== 'javascript:void(0);') {
+      setTimeout(closeMobileDrawerIfOpen, 30);
+    }
+  });
+
+  // 进入游戏点击开始时自动暂停博客背景音乐，防止与游戏音效混响
+  window.addEventListener('message', function(e) {
+    if (e && e.data && e.data.type === 'wen-game-start' && window.wenAPlayer && typeof window.wenAPlayer.pause === 'function') {
+      try { window.wenAPlayer.pause(); } catch (err) {}
+    }
+  });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js"></script><script>(() => {
@@ -450,7 +480,7 @@
   document.addEventListener('pjax:error', e => {
     if (e.request.status === 404) {
       const usePjax = true
-      false
+      true
         ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
         : window.location.href = e.request.responseURL
     }

@@ -1572,6 +1572,9 @@
         started = true;
         startBtn.style.display = 'none';
         startOverlay.style.display = 'none';
+        if (window.parent && window.parent !== window) {
+          try { window.parent.postMessage({ type: 'wen-game-start' }, '*'); } catch (e) {}
+        }
 
         window.EJS_player = '#game';
         window.EJS_core = activeGame.core;
