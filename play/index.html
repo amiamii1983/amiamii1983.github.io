@@ -1028,14 +1028,18 @@
       }
 
       let lastPlayPortrait = window.innerWidth <= window.innerHeight;
+      let orientTimers = [];
       function scheduleOrientationReflow() {
+        orientTimers.forEach(clearTimeout);
         if (typeof clearAllVirtualInputs === 'function') {
           try { clearAllVirtualInputs(); } catch (e) { }
         }
         handleOrientationReflow();
-        setTimeout(handleOrientationReflow, 100);
-        setTimeout(handleOrientationReflow, 280);
-        setTimeout(handleOrientationReflow, 550);
+        orientTimers = [
+          setTimeout(handleOrientationReflow, 100),
+          setTimeout(handleOrientationReflow, 280),
+          setTimeout(handleOrientationReflow, 550)
+        ];
       }
 
       window.addEventListener('resize', function () {
@@ -1050,6 +1054,16 @@
       window.addEventListener('orientationchange', scheduleOrientationReflow);
       if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === 'function') {
         window.screen.orientation.addEventListener('change', scheduleOrientationReflow);
+      }
+      if (window.matchMedia) {
+        ['(orientation: portrait)', '(orientation: landscape) and (min-aspect-ratio: 6 / 5)'].forEach(function (q) {
+          const mq = window.matchMedia(q);
+          if (typeof mq.addEventListener === 'function') {
+            mq.addEventListener('change', scheduleOrientationReflow);
+          } else if (typeof mq.addListener === 'function') {
+            mq.addListener(scheduleOrientationReflow);
+          }
+        });
       }
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', function () {

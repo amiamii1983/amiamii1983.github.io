@@ -203,10 +203,11 @@
   #body-wrap {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
     overflow-x: clip;
   }
-  .layout,
+  .layout {
+    min-width: 0;
+  }
   #post,
   #page,
   #archive,
@@ -481,11 +482,15 @@
     }
   }
   var lastHostPortrait = window.innerWidth <= window.innerHeight;
+  var hostRotateTimers = [];
   function scheduleHostRotateRecovery() {
+    hostRotateTimers.forEach(clearTimeout);
     recoverViewportAfterRotate();
-    setTimeout(recoverViewportAfterRotate, 120);
-    setTimeout(recoverViewportAfterRotate, 320);
-    setTimeout(recoverViewportAfterRotate, 600);
+    hostRotateTimers = [
+      setTimeout(recoverViewportAfterRotate, 120),
+      setTimeout(recoverViewportAfterRotate, 320),
+      setTimeout(recoverViewportAfterRotate, 600)
+    ];
   }
   window.addEventListener('orientationchange', scheduleHostRotateRecovery);
   if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === 'function') {
